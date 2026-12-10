@@ -1,5 +1,6 @@
 // 食谱与食材百科内置数据
-// 2026-11-03 全局规则：辅食起始月龄统一为 6 月龄；36 道教程补 AI 生成封面图
+// 2026-11-03 全局规则：辅食起始月龄统一为 6 月龄
+// 2026-12-10 移除食谱封面图字段 cover，统一使用 emoji 封面（原 36 张 /images/recipes/*.jpg 不再引用）
 module.exports = {
   "RECIPES": [
     {
@@ -27,7 +28,6 @@ module.exports = {
         "奶类",
         "0-6月"
       ],
-      "cover": ""
     },
     {
       "id": "milk-formula",
@@ -55,7 +55,6 @@ module.exports = {
         "奶类",
         "0-6月"
       ],
-      "cover": ""
     },
     {
       "id": "r1",
@@ -86,7 +85,6 @@ module.exports = {
         "第一口",
         "补铁"
       ],
-      "cover": "/images/recipes/r1.jpg"
     },
     {
       "id": "r2",
@@ -118,7 +116,6 @@ module.exports = {
         "蔬果泥",
         "通便"
       ],
-      "cover": "/images/recipes/r2.jpg"
     },
     {
       "id": "r3",
@@ -416,7 +413,6 @@ module.exports = {
         "蔬果泥",
         "开胃"
       ],
-      "cover": "/images/recipes/r11.jpg"
     },
     {
       "id": "r12",
@@ -947,7 +943,6 @@ module.exports = {
         "补钙",
         "高蛋白"
       ],
-      "cover": "/images/recipes/r27.jpg"
     },
     {
       "id": "r28",
@@ -1083,7 +1078,6 @@ module.exports = {
         "蔬果泥",
         "通便"
       ],
-      "cover": "/images/recipes/r31.jpg"
     },
     {
       "id": "r32",
@@ -1114,7 +1108,6 @@ module.exports = {
         "蔬果泥",
         "护眼"
       ],
-      "cover": "/images/recipes/r32.jpg"
     },
     {
       "id": "r33",
@@ -1175,7 +1168,6 @@ module.exports = {
         "蔬果泥",
         "饱腹"
       ],
-      "cover": "/images/recipes/r34.jpg"
     },
     {
       "id": "r35",
@@ -1236,7 +1228,6 @@ module.exports = {
         "蔬果泥",
         "免疫"
       ],
-      "cover": "/images/recipes/r36.jpg"
     },
     {
       "id": "r37",
@@ -1868,7 +1859,6 @@ module.exports = {
         "手指食物",
         "主食"
       ],
-      "cover": "/images/recipes/r56.jpg"
     },
     {
       "id": "r57",
@@ -3351,7 +3341,6 @@ module.exports = {
       "id": "r103",
       "title": "猪肝菠菜泥",
       "emoji": "🥣",
-      "cover": "/images/recipes/r103.jpg",
       "minMonths": 6,
       "maxMonths": 6,
       "desc": "细腻泥糊 · 补铁",
@@ -3384,7 +3373,6 @@ module.exports = {
       "id": "r104",
       "title": "牛油果梨泥",
       "emoji": "🥣",
-      "cover": "/images/recipes/r104.jpg",
       "minMonths": 6,
       "maxMonths": 6,
       "desc": "细腻泥糊 · 水果",
@@ -3415,7 +3403,6 @@ module.exports = {
       "id": "r105",
       "title": "蛋黄泥",
       "emoji": "🥚",
-      "cover": "/images/recipes/r105.jpg",
       "minMonths": 7,
       "maxMonths": 8,
       "desc": "末状食物 · 补铁",
@@ -3449,7 +3436,6 @@ module.exports = {
       "id": "r106",
       "title": "自制猪肝粉",
       "emoji": "🥄",
-      "cover": "/images/recipes/r106.jpg",
       "minMonths": 7,
       "maxMonths": 8,
       "desc": "末状食物 · 补铁",
@@ -3481,7 +3467,6 @@ module.exports = {
       "id": "r107",
       "title": "蔬菜肉末粥",
       "emoji": "🥣",
-      "cover": "/images/recipes/r107.jpg",
       "minMonths": 7,
       "maxMonths": 8,
       "desc": "末状食物 · 补铁",
@@ -3515,7 +3500,6 @@ module.exports = {
       "id": "r108",
       "title": "南瓜小米糊",
       "emoji": "🥣",
-      "cover": "/images/recipes/r108.jpg",
       "minMonths": 7,
       "maxMonths": 8,
       "desc": "末状食物 · 谷物",
@@ -3548,7 +3532,6 @@ module.exports = {
       "id": "r109",
       "title": "番茄鳕鱼泥",
       "emoji": "🥣",
-      "cover": "/images/recipes/r109.jpg",
       "minMonths": 7,
       "maxMonths": 8,
       "desc": "末状食物 · 鱼类",
@@ -3582,7 +3565,6 @@ module.exports = {
       "id": "r110",
       "title": "西兰花红薯粥",
       "emoji": "🥣",
-      "cover": "/images/recipes/r110.jpg",
       "minMonths": 7,
       "maxMonths": 8,
       "desc": "末状食物 · 蔬菜",
@@ -3615,7 +3597,6 @@ module.exports = {
       "id": "r111",
       "title": "香蕉蛋黄米糊",
       "emoji": "🥚",
-      "cover": "/images/recipes/r111.jpg",
       "minMonths": 7,
       "maxMonths": 8,
       "desc": "末状食物 · 水果",
@@ -3650,7 +3631,6 @@ module.exports = {
       "id": "r112",
       "title": "菠菜猪肝粥",
       "emoji": "🥣",
-      "cover": "/images/recipes/r112.jpg",
       "minMonths": 7,
       "maxMonths": 8,
       "desc": "末状食物 · 补铁",
@@ -3684,7 +3664,6 @@ module.exports = {
       "id": "r113",
       "title": "山药米糊",
       "emoji": "🥣",
-      "cover": "/images/recipes/r113.jpg",
       "minMonths": 7,
       "maxMonths": 8,
       "desc": "末状食物 · 谷物",
@@ -3716,7 +3695,6 @@ module.exports = {
       "id": "r114",
       "title": "番茄牛肉泥",
       "emoji": "🥣",
-      "cover": "/images/recipes/r114.jpg",
       "minMonths": 9,
       "maxMonths": 11,
       "desc": "碎末·手指食物 · 补铁",
@@ -3749,7 +3727,6 @@ module.exports = {
       "id": "r115",
       "title": "鲜虾蔬菜面",
       "emoji": "🍜",
-      "cover": "/images/recipes/r115.jpg",
       "minMonths": 9,
       "maxMonths": 11,
       "desc": "碎末·手指食物 · 虾",
@@ -3786,7 +3763,6 @@ module.exports = {
       "id": "r116",
       "title": "山药蔬菜蒸肉饼",
       "emoji": "🥞",
-      "cover": "/images/recipes/r116.jpg",
       "minMonths": 9,
       "maxMonths": 11,
       "desc": "碎末·手指食物 · 肉类",
@@ -3822,7 +3798,6 @@ module.exports = {
       "id": "r117",
       "title": "三文鱼西兰花小饼",
       "emoji": "🥞",
-      "cover": "/images/recipes/r117.jpg",
       "minMonths": 9,
       "maxMonths": 11,
       "desc": "碎末·手指食物 · 鱼类",
@@ -3859,7 +3834,6 @@ module.exports = {
       "id": "r118",
       "title": "香菇鸡肉小馄饨",
       "emoji": "🥟",
-      "cover": "/images/recipes/r118.jpg",
       "minMonths": 9,
       "maxMonths": 11,
       "desc": "碎末·手指食物 · 肉类",
@@ -3896,7 +3870,6 @@ module.exports = {
       "id": "r119",
       "title": "紫薯山药蒸糕",
       "emoji": "🍮",
-      "cover": "/images/recipes/r119.jpg",
       "minMonths": 9,
       "maxMonths": 11,
       "desc": "碎末·手指食物 · 粗粮",
@@ -3931,7 +3904,6 @@ module.exports = {
       "id": "r120",
       "title": "玉米鲜虾粥",
       "emoji": "🥣",
-      "cover": "/images/recipes/r120.jpg",
       "minMonths": 9,
       "maxMonths": 11,
       "desc": "碎末·手指食物 · 虾",
@@ -3966,7 +3938,6 @@ module.exports = {
       "id": "r121",
       "title": "菠菜鸡蛋蒸糕",
       "emoji": "🥚",
-      "cover": "/images/recipes/r121.jpg",
       "minMonths": 9,
       "maxMonths": 11,
       "desc": "碎末·手指食物 · 蛋类",
@@ -4002,7 +3973,6 @@ module.exports = {
       "id": "r122",
       "title": "时蔬鸡肉烩饭",
       "emoji": "🍚",
-      "cover": "/images/recipes/r122.jpg",
       "minMonths": 9,
       "maxMonths": 11,
       "desc": "碎末·手指食物 · 肉类",
@@ -4036,7 +4006,6 @@ module.exports = {
       "id": "r123",
       "title": "迷你饺子",
       "emoji": "🥟",
-      "cover": "/images/recipes/r123.jpg",
       "minMonths": 12,
       "maxMonths": 24,
       "desc": "软固体 · 面食",
@@ -4073,7 +4042,6 @@ module.exports = {
       "id": "r124",
       "title": "虾仁蒸蛋羹",
       "emoji": "🥚",
-      "cover": "/images/recipes/r124.jpg",
       "minMonths": 12,
       "maxMonths": 24,
       "desc": "软固体 · 蛋类",
@@ -4110,7 +4078,6 @@ module.exports = {
       "id": "r125",
       "title": "山药排骨汤（配软烂排骨肉）",
       "emoji": "🍲",
-      "cover": "/images/recipes/r125.jpg",
       "minMonths": 12,
       "maxMonths": 24,
       "desc": "软固体 · 汤",
@@ -4145,7 +4112,6 @@ module.exports = {
       "id": "r126",
       "title": "番茄鸡肉面",
       "emoji": "🍜",
-      "cover": "/images/recipes/r126.jpg",
       "minMonths": 12,
       "maxMonths": 24,
       "desc": "软固体 · 面食",
@@ -4180,7 +4146,6 @@ module.exports = {
       "id": "r127",
       "title": "牛肉洋葱土豆饼",
       "emoji": "🥞",
-      "cover": "/images/recipes/r127.jpg",
       "minMonths": 12,
       "maxMonths": 24,
       "desc": "软固体 · 肉类",
@@ -4217,7 +4182,6 @@ module.exports = {
       "id": "r128",
       "title": "南瓜鳕鱼焖饭",
       "emoji": "🍚",
-      "cover": "/images/recipes/r128.jpg",
       "minMonths": 12,
       "maxMonths": 24,
       "desc": "软固体 · 鱼类",
@@ -4252,7 +4216,6 @@ module.exports = {
       "id": "r129",
       "title": "奶香紫薯藜麦羹",
       "emoji": "🍠",
-      "cover": "/images/recipes/r129.jpg",
       "minMonths": 12,
       "maxMonths": 24,
       "desc": "软固体 · 粗粮",
