@@ -1,0 +1,137 @@
+# 蹦Food · 五期功能规格（面点 tab + 面食数据集）
+
+> 本文档是**五期功能**的单一事实来源（source of truth），一期见 `spec.md`、二期见 `spec-v1.1-二期.md`、三期见 `spec-v1.2-三期.md`、四期见 `spec-v1.3-四期.md`（各期独立，不混装）。版本：v1.4（2026-12-11 立项）。
+> 详细需求、决策项 D50~D65、12 条 GWT 验收用例以 `docs/蹦Food-需求文档-v1.4-五期（面食菜谱）.md` 为准；本文件只记范围、实现约定与进度追踪，不重复 PRD 正文。
+
+---
+
+## 0. 术语约定（开发前必读）
+
+| 词 | 指代 |
+| --- | --- |
+| 「面点」 | 第 2 个 tab 的**界面文案**，即 `tabBar.list[1].text` |
+| 「面食」 | **内容品类与数据集合**（面食菜谱 / 面食数据 / 面食 ⊂ 食谱） |
+| 「面点 tab / 面点页」 | 页面本身，即 `pages/noodle/noodle` |
+| 「其他面点」 | `NOODLE_TYPES` 的一个品类 chip（`key: 'other'`），与 tab 名无关，不要改 |
+
+代码标识统一沿用 `noodle` 词根：`pages/noodle/noodle`、`data/noodles.js`、`data/noodle-legacy.js`、`images/tabbar/noodle*.png`。tab 文案改名**不触发**路径与常量改名。
+
+**信息架构**：面食 ⊂ 食谱。面点 tab 是专题子集视图，「食谱大全」是全集视图，共用同一套食谱对象与 id。独立数据文件只是内容来源划分，不是两套体系。
+
+---
+
+## 1. 范围概述
+
+| 模块 | 需求编号 | 优先级 | 说明 |
+| --- | --- | --- | --- |
+| tabBar 改造 | FR-50 | P0 | 第 2 项由「百科」改为「面点」 |
+| 面点专题页 | FR-51 / FR-58 | P0 | 品类 / 月龄 / 搜索 / 列表 / 三态 |
+| 数据与内容 | FR-52 / FR-55 / FR-62 | P0 | 自建数据集 + 首批编撰 + 存量归拢 |
+| 聚合层 | FR-53 / FR-60 / FR-63 | P0 | `services/recipes.js` 统一供数，7 处消费点改造 |
+| 百科迁移 | FR-54 | P0 | 降级普通页 + 我的页入口 + 首页跳转修复 |
+| 过敏提示 | FR-56 | P1 | 含小麦标识 + 提示条 + 只看无小麦 |
+| 分享 | FR-57 | P1 | 面点页好友 / 朋友圈，统一封面 |
+| 空态与常量 | FR-58 / FR-59 / FR-64 | P0 | 三态、`NOODLE_TYPES`、饼类 `core:true` |
+| 食谱列表纳入 | FR-61 | P0 | 数据源改 `listAll()`，混排 |
+| 全集入口 | FR-65 | P0 | 面点页「查看全部食谱 →」 |
+
+**背景**：第 2 个 tab 当前是「食物百科」（`pages/wiki/wiki`，53 条食材百科）。本期把它改建为面点主场，以包子 / 馒头·花卷 / 饼类为三大首发核心品类。现有 139 道食谱里包子 0 道、馒头 1 道，内容高度依赖新编。
+
+**硬约束**：阶段 1 纯本地版——不接云、不新增云函数、不新增 storage 键；`data/mock.js` 零改动（不删、不改字段、不打标签、不做全库关键词扫描）。
+
+**本期不做**：首页 / 记录 / 我的三个 tab 改造、面食专属打卡与统计、自定义面食食谱、营养结构化分析、食谱图片、云服务 / 登录改造 / 正式埋点、四期 FR-41 购物清单（顺延）。
+
+---
+
+## 2. 功能规格
+
+### 2.1 tabBar 改造（FR-50 / D52）
+
+- `app.json`：注册 `pages/noodle/noodle`；`tabBar.list[1]` → `{ pagePath: "pages/noodle/noodle", text: "面点", iconPath / selectedIconPath }`
+- `pages/wiki/wiki` 保留在 `pages` 数组（转普通页），仅从 tabBar 移除
+- 新增 `noodle.png` / `noodle-active.png`；旧 `wiki.png` / `wiki-active.png` 本期不删
+
+**验收**：PRD 6.7 第 1 条（显示「面点」及新图标，其余 3 个 tab 顺序功能不变）。
+
+### 2.2 数据层（FR-52 / FR-55 / FR-62 / FR-63）
+
+| 文件 | 作用 |
+| --- | --- |
+| `data/noodles.js` | 新建面食数据集，导出 `NOODLE_RECIPES`；字段与 RECIPES 同构，额外 `category:'noodle'` 与 `noodleType`；id 用 `n-` 前缀；**无 cover 字段** |
+| `data/noodle-legacy.js` | 显式 id 白名单 + 品类映射，导出 `NOODLE_LEGACY`；禁止运行时关键词 filter |
+| `services/recipes.js` | 唯一数据出口：`findRecipe(id)` / `listAll()` / `listNoodles()` / `isNoodle(id)` |
+
+**归拢白名单（4 道，全部含小麦）**：`r24` 奶香小馒头（mantou）、`r56` 香蕉松饼（bing）、`r70` 山药小饼（bing）、`r117` 三文鱼西兰花小饼（bing）。判定口径为标题明确含「松饼」或「小饼」；软饼 2 道、其它饼 7 道、其它面点 10 道本期不收（逐条清单见 PRD 7.2）。
+
+归拢是**视图层归属**，不是数据迁移：白名单条目仍是原 `r*` id，老用户收藏 / 打卡 / 菜单记录零迁移；`listNoodles()` 里的 `r*` 是投影副本，不写回、不落库。
+
+**首批内容**：包子优先（现有库存 0 道），松饼 / 小饼次之；数量配比见 PRD 11 章 Q1（估算 20~30 道）。涉及引入月龄的表述需先按权威喂养指南核实并注明来源，不写功效性或绝对化结论。
+
+### 2.3 7 处消费点改造（FR-53 / FR-60 / FR-63）
+
+| # | 位置 | 改造 |
+| --- | --- | --- |
+| 1 | `pages/recipe-detail/recipe-detail.js:16` | `findRecipe(id)` |
+| 2 | `pages/recipe-list/recipe-list.js:122` | `listAll()` |
+| 3 | `pages/favorites/favorites.js:52` | `findRecipe(f.id)` |
+| 4 | `pages/index/index.js:114/124` | `listAll().filter/slice` |
+| 5 | `services/menu.js:107/119` | `listAll()` / `findRecipe` |
+| 6 | `pages/menu/menu.js:83` | `findRecipe(rid)` |
+| 7 | `pages/record-add/record-add.js:27/58/62/101` | `listAll().concat(customRecipe.list())` |
+
+遗漏任一处的后果：面食详情报「食谱不存在」、收藏页空白、菜单页菜名缺失、打卡编辑回填失败（逐项见 PRD 6.4）。`services/favorites.js` 只存 id、`pages/wiki/wiki.js` 只用 `INGREDIENTS`，两者无需改动。
+
+**回归**：改造前后现有 139 道食谱的行为与结果完全一致，已有 `r*` 收藏全部仍可打开。
+
+### 2.4 面点专题页（FR-51 / FR-58 / FR-56 / FR-59 / FR-64）
+
+- 自上而下：固定头部（搜索框 + 排序说明）→ 全集引导条（FR-65）→ 品类 chip → 月龄 chip → 小麦提示条 → 卡片列表 →「共 N 道面食」
+- 数据源 `listNoodles()`，不直接 require `data/mock.js`；归拢条目由聚合层补 `noodleType` / `category` 后再进 chip 过滤
+- 品类按 `NOODLE_TYPES` 排序，包子 / 馒头·花卷 / 饼类三个 `core:true` 排最前
+- 搜索 300ms 防抖 + 字段投影；切 chip 取消未执行搜索；`onHide` 冲刷、`onUnload` 清定时器
+- 三态：无宝宝 / <6 月龄 / 筛选无结果；<6 月龄只做引导态，与 `canAddSolidFood` 同口径
+- 小麦提示为**信息标识**，不强制隐藏、不替家长做喂养决策
+
+### 2.5 食谱列表纳入（FR-61 / D61）
+
+- `pages/recipe-list/recipe-list.js` 数据源改 `listAll()`，面食与现有 139 道**混排**，沿用现有顺序与阶段筛选，不单独置顶
+- 阶段 / 搜索 / 字段投影兼容 `noodleType`
+
+### 2.6 面点页 → 食谱大全入口（FR-65 / D65）
+
+`pages/recipe-list/recipe-list` 是**普通页**、不在 tabBar 内，项目现有 4 处入口全用 `wx.navigateTo`。因此本入口**必须 `navigateTo`，禁止 `switchTab`**（误用会静默失败）。
+
+- 位置：固定头部与品类 chip 之间，单行引导条；左「面食是食谱的一部分」，右「查看全部食谱 →」
+- 跳转：`wx.navigateTo({ url: '/pages/recipe-list/recipe-list' })`，不带参数、不预置筛选、不写死静态总数
+- 返回：`navigateTo` 不销毁 tab 页，原品类 / 月龄 / 关键词与滚动位置保持
+- 本期不做反向专属入口、不做 `?from=noodle` 埋点参数
+
+### 2.7 百科迁移（FR-54）
+
+- `pages/mine/mine.wxml` 补「食物百科」入口行
+- `pages/index/index.js:234` `goWiki()`：`wx.switchTab` → `wx.navigateTo`（tab 移除后必改）
+- `pages/wiki/wiki.js` 分享 path、`wiki.json` 标题、`INGREDIENTS` 数据均不动
+
+### 2.8 分享（FR-57）
+
+`onShareAppMessage` / `onShareTimeline`：标题「蹦Food·宝宝面食菜谱」，path `/pages/noodle/noodle`，封面统一 `SHARE_IMAGE`。食谱列表页分享标题不变。
+
+---
+
+## 3. 实施计划
+
+| 阶段 | 内容 | 状态 |
+| --- | --- | --- |
+| S0 | 需求落入 `docs/` + 新建本 spec + 开 `feature/1.3.0`（基于已推送的 `feature/1.2.0`） | 已完成 2026-12-11 |
+| S1 | `data/noodles.js` 编撰（包子优先）+ `data/noodle-legacy.js` 4 条白名单 + `NOODLE_TYPES` | 待开发 |
+| S2 | `services/recipes.js` 聚合层 + 7 处消费点 + 面点页骨架（含 FR-65 入口） | 待开发 |
+| S3 | tabBar 改造 + 图标 + 百科迁移 + 首页跳转修复 + 食谱列表纳入 + FR-65 联调 | 待开发 |
+| S4 | 过敏提示 + 分享 + 7 处回归 + 一致性用例 + 真机验收 + 本 spec 同步 | 待开发 |
+
+---
+
+## 4. 验收与待确认
+
+- **12 条 GWT 验收用例**：PRD 6.7，可直接当测试步骤勾选；本 spec 每次实现后回填对应状态
+- **待确认（PRD 11 章，均有默认假设，不阻塞开工）**：Q1 首批数量配比、Q2 软饼 2 道是否扩收、Q3 数据层是否合并进 `mock.js`
+- **风险登记册**：PRD 9.3（RK-01 内容从零建设为 20 高；RK-02 7 处改造遗漏；RK-03 百科 `switchTab` 失效）
