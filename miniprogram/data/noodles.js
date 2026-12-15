@@ -5,41 +5,67 @@
 // 文案只写做法与口感，不写功效性、绝对化或医疗建议；需要引用权威喂养指南时另行核实并注明来源。
 module.exports = {
   NOODLE_RECIPES: [
-    // ── 馒头·花卷（10 道）─────────────────────────────────────────────
+    // ── 馒头·花卷（9 道：7 道已做馒头按实际清单收拢 + 2 道花卷）──────
     {
       id: 'n-mantou-01',
-      title: '迷你奶香馒头',
-      emoji: '🥛',
-      category: 'noodle',
-      noodleType: 'mantou',
-      minMonths: 8,
-      maxMonths: 10,
-      desc: '一口一个的软馒头，方便抓握',
-      difficulty: 'normal',
-      allergens: ['小麦', '牛奶'],
-      ingredients: ['面粉 60g', '配方奶 40ml', '酵母 0.5g'],
-      steps: [
-        '酵母倒入温配方奶中化开，静置 5 分钟',
-        '分次加面粉，揉成光滑面团',
-        '盖保鲜膜发酵至两倍大，揉面排气',
-        '搓成小剂子，二次醒发 15 分钟，上锅蒸 12 分钟'
-      ],
-      tips: [
-        '温奶不烫手即可，太热会影响发酵',
-        '蒸好焖 3 分钟再开盖，表面更平整'
-      ],
-      nutrition: '碳水、钙、蛋白质',
-      tags: ['手指食物', '主食', '蒸制']
-    },
-    {
-      id: 'n-mantou-02',
-      title: '南瓜小馒头',
-      emoji: '🎃',
+      title: '苹果山药馒头',
+      emoji: '🍎',
       category: 'noodle',
       noodleType: 'mantou',
       minMonths: 10,
       maxMonths: 12,
-      desc: '带淡淡南瓜甜味的小馒头',
+      desc: '苹果泥配山药泥和面，带自然清甜',
+      difficulty: 'normal',
+      allergens: ['小麦'],
+      ingredients: ['面粉 80g', '苹果泥 30g', '铁棍山药泥 30g', '温水 20ml', '酵母 1g'],
+      steps: [
+        '苹果去皮切块蒸软压泥，山药去皮蒸熟压泥，分别放温',
+        '酵母溶于温水，连同两种泥一起倒入面粉',
+        '揉成柔软面团，盖保鲜膜发酵至两倍大',
+        '揉面排气，分成小剂子，二次醒发 15 分钟',
+        '上锅蒸 12 分钟，焖 3 分钟再开盖'
+      ],
+      tips: [
+        '苹果泥和山药泥含水量不同，面粉可少量增减',
+        '处理山药时戴手套，避免手痒'
+      ],
+      nutrition: '碳水、膳食纤维',
+      tags: ['手指食物', '主食', '蒸制']
+    },
+    {
+      id: 'n-mantou-02',
+      title: '紫薯馒头',
+      emoji: '🍠',
+      category: 'noodle',
+      noodleType: 'mantou',
+      minMonths: 10,
+      maxMonths: 12,
+      desc: '紫薯泥和面，颜色柔和、口感绵软',
+      difficulty: 'normal',
+      allergens: ['小麦'],
+      ingredients: ['面粉 80g', '紫薯泥 40g', '温水 40ml', '酵母 1g'],
+      steps: [
+        '紫薯去皮蒸熟，压成细泥放温',
+        '酵母溶于温水，与紫薯泥一起倒入面粉',
+        '揉匀后发酵至两倍大，揉面排气',
+        '搓成小剂子，醒发 15 分钟后蒸 12 分钟'
+      ],
+      tips: [
+        '紫薯泥偏干，温水要分次加',
+        '蒸好焖 3 分钟再开盖，表面更平整'
+      ],
+      nutrition: '碳水、膳食纤维',
+      tags: ['手指食物', '主食', '蒸制']
+    },
+    {
+      id: 'n-mantou-03',
+      title: '南瓜馒头',
+      emoji: '🎃',
+      category: 'noodle',
+      noodleType: 'mantou',
+      minMonths: 8,
+      maxMonths: 10,
+      desc: '南瓜泥调面，带淡淡甜味',
       difficulty: 'normal',
       allergens: ['小麦'],
       ingredients: ['面粉 80g', '南瓜泥 40g', '酵母 1g'],
@@ -57,9 +83,34 @@ module.exports = {
       tags: ['手指食物', '主食', '蒸制']
     },
     {
-      id: 'n-mantou-03',
-      title: '山药软馒头',
-      emoji: '🍠',
+      id: 'n-mantou-04',
+      title: '白面馒头',
+      emoji: '🍞',
+      category: 'noodle',
+      noodleType: 'mantou',
+      minMonths: 8,
+      maxMonths: 10,
+      desc: '只用面粉和水的基础款，配料最简单',
+      difficulty: 'easy',
+      allergens: ['小麦'],
+      ingredients: ['面粉 100g', '温水 55ml', '酵母 1g'],
+      steps: [
+        '酵母倒入温水化开，静置 5 分钟',
+        '分次加面粉，揉成光滑面团',
+        '盖保鲜膜发酵至两倍大，揉面排气',
+        '分成小剂子，二次醒发 15 分钟，蒸 12 分钟'
+      ],
+      tips: [
+        '温水不烫手即可，太热会影响发酵',
+        '一次可多蒸几个，放凉后冷冻保存'
+      ],
+      nutrition: '碳水',
+      tags: ['手指食物', '主食', '蒸制']
+    },
+    {
+      id: 'n-mantou-05',
+      title: '山药馒头',
+      emoji: '🥔',
       category: 'noodle',
       noodleType: 'mantou',
       minMonths: 10,
@@ -82,181 +133,105 @@ module.exports = {
       tags: ['手指食物', '主食', '蒸制']
     },
     {
-      id: 'n-mantou-04',
-      title: '菠菜汁小馒头',
-      emoji: '🥬',
+      id: 'n-mantou-06',
+      title: '红薯馒头',
+      emoji: '🍠',
       category: 'noodle',
       noodleType: 'mantou',
       minMonths: 10,
       maxMonths: 12,
-      desc: '菠菜汁调色，颜色清爽',
+      desc: '红薯泥入面，自带香甜味',
       difficulty: 'normal',
       allergens: ['小麦'],
-      ingredients: ['面粉 80g', '菠菜汁 45ml', '酵母 1g'],
+      ingredients: ['面粉 80g', '红薯泥 40g', '温水 35ml', '酵母 1g'],
       steps: [
-        '菠菜焯水 30 秒，加少量温水打成汁并过滤',
-        '菠菜汁放温后化开酵母，倒入面粉揉匀',
-        '发酵至两倍大，排气后搓成小馒头',
-        '醒发 15 分钟，上锅蒸 12 分钟'
+        '红薯去皮蒸熟，压成细泥放温',
+        '酵母溶于温水，与红薯泥一起倒入面粉',
+        '揉匀发酵至两倍大，揉面排气',
+        '搓成小剂子，醒发 15 分钟后蒸 12 分钟'
       ],
       tips: [
-        '菠菜汁要放温再放酵母',
-        '汁水颜色深浅不影响成型，别为调色加太多'
+        '红薯泥偏干、纤维略多，尽量压细再和面',
+        '蒸好放温再给宝宝，避免烫口'
       ],
-      nutrition: '碳水、叶酸',
+      nutrition: '碳水、膳食纤维',
       tags: ['手指食物', '主食', '蒸制']
     },
     {
-      id: 'n-mantou-05',
-      title: '胡萝卜奶香馒头',
-      emoji: '🥕',
-      category: 'noodle',
-      noodleType: 'mantou',
-      minMonths: 10,
-      maxMonths: 12,
-      desc: '胡萝卜泥和面，带奶香',
-      difficulty: 'normal',
-      allergens: ['小麦', '牛奶'],
-      ingredients: ['面粉 80g', '胡萝卜泥 30g', '配方奶 30ml', '酵母 1g'],
-      steps: [
-        '胡萝卜蒸熟压成细泥，与配方奶混匀',
-        '加酵母与面粉揉成光滑面团',
-        '发酵至两倍大，排气后分成小剂子',
-        '二次醒发 15 分钟，蒸 12 分钟'
-      ],
-      tips: [
-        '胡萝卜泥尽量压细，面团更均匀',
-        '一次可多做几个，冷冻保存后彻底复热'
-      ],
-      nutrition: '碳水、胡萝卜素、钙',
-      tags: ['手指食物', '主食', '蒸制']
-    },
-    {
-      id: 'n-mantou-06',
-      title: '紫薯双色馒头',
-      emoji: '🍥',
+      id: 'n-mantou-07',
+      title: '红糖馒头',
+      emoji: '🧁',
       category: 'noodle',
       noodleType: 'mantou',
       minMonths: 12,
       maxMonths: 24,
-      desc: '原味与紫薯两色相间的馒头',
-      difficulty: 'hard',
+      desc: '少量红糖调味，1 岁后再安排',
+      difficulty: 'normal',
       allergens: ['小麦'],
-      ingredients: ['面粉 100g', '紫薯泥 40g', '温水 50ml', '酵母 1.5g'],
+      ingredients: ['面粉 100g', '温水 55ml', '红糖 8g', '酵母 1g'],
       steps: [
-        '面粉与酵母分两份，一份加温水、一份加紫薯泥和少量温水',
-        '分别揉成光滑面团，各自发酵至两倍大',
-        '两份面团分别擀薄，叠在一起卷起切段',
-        '醒发 15 分钟，上锅蒸 15 分钟'
+        '红糖溶于温水，放温后化开酵母',
+        '分次加面粉揉成光滑面团',
+        '发酵至两倍大，排气后分成小剂子',
+        '二次醒发 15 分钟，上锅蒸 12 分钟'
       ],
       tips: [
-        '两块面团软硬尽量一致，卷的时候不易裂',
-        '切面朝上摆，双色纹路更明显'
+        '红糖只做少量调味，不建议额外加糖',
+        '糖水要放温再放酵母，避免影响发酵'
       ],
-      nutrition: '碳水、膳食纤维',
-      tags: ['主食', '蒸制', '发酵']
+      nutrition: '碳水',
+      tags: ['主食', '蒸制', '1 岁+']
     },
     {
-      id: 'n-mantou-07',
+      id: 'n-mantou-08',
       title: '迷你葱香花卷',
       emoji: '🌿',
       category: 'noodle',
       noodleType: 'mantou',
       minMonths: 12,
       maxMonths: 24,
-      desc: '层层卷起的小花卷，带葱香',
-      difficulty: 'hard',
+      desc: '小巧花卷，层次松软',
+      difficulty: 'normal',
       allergens: ['小麦'],
       ingredients: ['面粉 100g', '温水 55ml', '葱花 少许', '植物油 少许', '酵母 1.5g'],
       steps: [
-        '酵母化入温水，加面粉揉成面团发酵至两倍大',
-        '排气后擀成薄片，刷薄油撒葱花',
-        '对折卷成长条，切成小段',
-        '醒发 15 分钟，上锅蒸 12 分钟'
+        '酵母溶于温水，加面粉揉成光滑面团，发酵至两倍大',
+        '排气后擀成薄片，刷薄油撒少许葱花',
+        '卷起切小段，用筷子压出花纹',
+        '二次醒发 15 分钟，上锅蒸 12 分钟'
       ],
       tips: [
-        '葱花切细、撒匀，卷起来不容易破皮',
-        '刷油只需薄薄一层'
+        '葱花和油都只放少许，口味保持清淡',
+        '卷得松一点，蒸后层次更明显'
       ],
       nutrition: '碳水',
-      tags: ['主食', '蒸制', '发酵']
-    },
-    {
-      id: 'n-mantou-08',
-      title: '芝麻酱小花卷',
-      emoji: '🍘',
-      category: 'noodle',
-      noodleType: 'mantou',
-      minMonths: 12,
-      maxMonths: 24,
-      desc: '芝麻酱抹层，香气更足',
-      difficulty: 'hard',
-      allergens: ['小麦', '芝麻'],
-      ingredients: ['面粉 100g', '温水 55ml', '无盐芝麻酱 10g', '酵母 1.5g'],
-      steps: [
-        '酵母化入温水，加面粉揉匀发酵至两倍大',
-        '排气擀薄，均匀抹一层芝麻酱',
-        '卷成长条切小段，两段叠起用筷子压一下',
-        '醒发 15 分钟，蒸 12 分钟'
-      ],
-      tips: [
-        '芝麻酱选无盐无糖的，抹薄一点更好卷',
-        '首次尝试注意观察宝宝对芝麻的接受情况'
-      ],
-      nutrition: '碳水、钙、脂肪',
-      tags: ['主食', '蒸制', '发酵']
+      tags: ['手指食物', '主食', '蒸制']
     },
     {
       id: 'n-mantou-09',
-      title: '全麦小馒头',
-      emoji: '🌾',
+      title: '芝麻酱小花卷',
+      emoji: '🥜',
       category: 'noodle',
       noodleType: 'mantou',
       minMonths: 12,
       maxMonths: 24,
-      desc: '掺入全麦粉，口感更扎实',
+      desc: '无盐芝麻酱抹面，香气足',
       difficulty: 'normal',
-      allergens: ['小麦'],
-      ingredients: ['全麦粉 30g', '面粉 70g', '温水 55ml', '酵母 1.5g'],
+      allergens: ['小麦', '芝麻'],
+      ingredients: ['面粉 100g', '温水 55ml', '无盐芝麻酱 10g', '酵母 1.5g'],
       steps: [
-        '两种粉混匀，酵母化入温水后倒入',
-        '揉成光滑面团，发酵至两倍大',
-        '排气后分成小剂子，揉圆',
-        '醒发 15 分钟，蒸 15 分钟'
+        '酵母溶于温水，加面粉揉匀，发酵至两倍大',
+        '排气后擀成薄片，薄薄抹一层无盐芝麻酱',
+        '卷起切小段，二次醒发 15 分钟',
+        '上锅蒸 12 分钟，焖 3 分钟出锅'
       ],
       tips: [
-        '全麦粉比例别太高，否则口感偏硬',
-        '发酵时间比纯面粉略长一点'
+        '第一次尝试芝麻酱先少量，确认不过敏再加',
+        '芝麻酱偏干可加几滴温水调开'
       ],
-      nutrition: '碳水、膳食纤维',
-      tags: ['主食', '蒸制', '发酵']
-    },
-    {
-      id: 'n-mantou-10',
-      title: '红枣小馒头',
-      emoji: '🍡',
-      category: 'noodle',
-      noodleType: 'mantou',
-      minMonths: 12,
-      maxMonths: 24,
-      desc: '红枣泥和面，带自然甜味',
-      difficulty: 'normal',
-      allergens: ['小麦'],
-      ingredients: ['面粉 90g', '红枣泥 30g', '温水 45ml', '酵母 1.5g'],
-      steps: [
-        '红枣蒸软后去皮去核，压成细泥',
-        '酵母化入温水，与红枣泥一起加入面粉',
-        '揉匀发酵至两倍大，排气分成小剂子',
-        '醒发 15 分钟，蒸 12 分钟'
-      ],
-      tips: [
-        '枣皮和枣核务必去干净',
-        '红枣本身有甜味，不用另外加糖'
-      ],
-      nutrition: '碳水、铁、膳食纤维',
+      nutrition: '碳水、钙',
       tags: ['手指食物', '主食', '蒸制']
     },
-
     // ── 包子（8 道）───────────────────────────────────────────────────
     {
       id: 'n-baozi-01',
