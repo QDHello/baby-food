@@ -2,7 +2,7 @@
 // 数据源统一走 services/recipes.js 的 listNoodles()，不直接 require data/mock.js
 // 品类 chip 顺序由 NOODLE_TYPES 固定；搜索防抖 / 字段投影 / 定时器清理沿用食谱列表页口径
 const { listNoodles } = require('../../services/recipes');
-const { NOODLE_TYPES, STAGES } = require('../../utils/constants');
+const { NOODLE_TYPES } = require('../../utils/constants');
 const { canAddSolidFood } = require('../../utils/util');
 const favorites = require('../../services/favorites');
 
@@ -15,15 +15,12 @@ const TYPE_LABELS = NOODLE_TYPES.reduce((map, t) => {
 Page({
   data: {
     types: [],        // 有数据的品类 chip（空类目自动隐藏），顺序同 NOODLE_TYPES
-    stages: STAGES,
     activeType: '',   // '' 表示全部
-    activeStage: '',  // '' 表示全部
     keyword: '',
     list: [],
     total: 0,
     state: 'ready',   // noBaby / under6 / empty / ready
-    typeScrollInto: '',
-    stageScrollInto: ''
+    typeScrollInto: ''
   },
 
   onLoad() {
@@ -39,7 +36,7 @@ Page({
     this.apply();
   },
 
-  // 返回本页时只刷新列表（收藏角标可能变化），品类 / 月龄 / 关键词筛选条件保持
+  // 返回本页时只刷新列表（收藏角标可能变化），品类 / 关键词筛选条件保持
   onShow() {
     if (this.data.state === 'ready' || this.data.state === 'empty') this.apply();
   },
@@ -86,18 +83,6 @@ Page({
     wx.pageScrollTo({ scrollTop: 0, duration: 0 });
   },
 
-  onStage(e) {
-    const stage = e.currentTarget.dataset.stage;
-    if (this.data.activeStage === stage) {
-      wx.pageScrollTo({ scrollTop: 0, duration: 0 });
-      return;
-    }
-    this.clearPendingApply();
-    this.setData({ activeStage: stage });
-    this.apply();
-    wx.pageScrollTo({ scrollTop: 0, duration: 0 });
-  },
-
   onSearch(e) {
     this.setData({ keyword: e.detail.value.trim() });
     this.debouncedApply();
@@ -105,7 +90,7 @@ Page({
 
   clearFilter() {
     this.clearPendingApply();
-    this.setData({ activeType: '', activeStage: '', keyword: '' });
+    this.setData({ activeType: '', keyword: '' });
     this.apply();
   },
 
@@ -121,15 +106,10 @@ Page({
       return;
     }
 
-    const { activeType, activeStage, keyword } = this.data;
+    const { activeType, keyword } = this.data;
     let list = listNoodles();
 
     if (activeType) list = list.filter((r) => r.noodleType === activeType);
-    if (activeStage) {
-      const s = STAGES.find((item) => item.key === activeStage);
-      // 起始月定归属，与食谱列表页阶段 tab 同口径
-      if (s) list = list.filter((r) => r.minMonths >= s.min && r.minMonths < s.max);
-    }
     if (keyword) {
       list = list.filter(
         (r) =>

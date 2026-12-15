@@ -25,7 +25,7 @@
 | 模块 | 需求编号 | 优先级 | 说明 |
 | --- | --- | --- | --- |
 | tabBar 改造 | FR-50 | P0 | 第 2 项由「百科」改为「面点」 |
-| 面点专题页 | FR-51 / FR-58 | P0 | 品类 / 月龄 / 搜索 / 列表 / 三态 |
+| 面点专题页 | FR-51 / FR-58 | P0 | 品类 / 搜索 / 列表 / 三态（不设月龄 chip） |
 | 数据与内容 | FR-52 / FR-55 / FR-62 | P0 | 自建数据集 + 首批编撰（统一馒头优先）+ 存量归拢 |
 | 聚合层 | FR-53 / FR-60 / FR-63 | P0 | `services/recipes.js` 统一供数，7 处消费点改造 |
 | 百科迁移 | FR-54 | P0 | 降级普通页 + 首页月龄卡片入口（唯一）+ 首页跳转修复；「我的」页零改动 |
@@ -89,14 +89,17 @@
 
 ### 2.4 面点专题页（FR-51 / FR-58 / FR-56 / FR-59 / FR-64）
 
-- 自上而下：固定头部（搜索框 + 排序说明）→ 全集引导条（FR-65）→ 品类 chip → 月龄 chip → 小麦提示条 → 卡片列表 →「共 N 道面食」
+- 自上而下：固定头部（搜索框 + 排序说明）→ 全集引导条（FR-65）→ 品类 chip → 小麦提示条 → 卡片列表 →「共 N 道面食」
 - 数据源 `listNoodles()`，不直接 require `data/mock.js`；归拢条目由聚合层补 `noodleType` / `category` 后再进 chip 过滤
 - 品类按 `NOODLE_TYPES` 固定顺序：**全部 → 馒头·花卷 → 包子 → 饼类 → 饺子·馄饨 → 面条·面片 → 其他面点**，三个 `core:true` 排最前；内容编撰同序，统一馒头优先
 - 搜索 300ms 防抖 + 字段投影；切 chip 取消未执行搜索；`onHide` 冲刷、`onUnload` 清定时器
+- **不设月龄 chip 筛选项**，月龄仅作卡片信息标识；<6 月龄引导态保留
 - 三态：无宝宝 / <6 月龄 / 筛选无结果；<6 月龄只做引导态，与 `canAddSolidFood` 同口径
 - 小麦提示为**信息标识**，不强制隐藏、不替家长做喂养决策
 
-**S2 骨架实现注记（2026-12-15）**：`pages/noodle/noodle.{js,json,wxml,wxss}` 已建，固定头部含搜索框、排序说明「按品类顺序排列 · 馒头优先」、FR-65 引导条、品类 chip、月龄 chip，`header-placeholder` 366rpx；品类 chip 由 `listNoodles()` 统计生成，空类目自动隐藏、顺序同 `NOODLE_TYPES`；搜索 300ms 防抖 + 字段投影（`hasWheat` / `noodleType` / `typeLabel` 已投影，含小麦标识与「只看无小麦」留 S4）；切 chip 取消未执行搜索并回顶，`onHide` 冲刷、`onUnload` 清定时器；三态为无宝宝 / <6 月龄（`canAddSolidFood` 同口径）/ 筛选无结果（一键清空）。`onShow` 只重跑 `apply()`，从食谱大全返回后筛选条件保持。
+**S2 骨架实现注记（2026-12-15）**：`pages/noodle/noodle.{js,json,wxml,wxss}` 已建，固定头部含搜索框、排序说明「按品类顺序排列 · 馒头优先」、FR-65 引导条、品类 chip，`header-placeholder` 298rpx；品类 chip 由 `listNoodles()` 统计生成，空类目自动隐藏、顺序同 `NOODLE_TYPES`；搜索 300ms 防抖 + 字段投影（`hasWheat` / `noodleType` / `typeLabel` 已投影，含小麦标识与「只看无小麦」留 S4）；切 chip 取消未执行搜索并回顶，`onHide` 冲刷、`onUnload` 清定时器；三态为无宝宝 / <6 月龄（`canAddSolidFood` 同口径）/ 筛选无结果（一键清空）。`onShow` 只重跑 `apply()`，从食谱大全返回后筛选条件保持。
+
+**月龄 chip 移除（2026-12-15）**：面点页取消月龄 tab 筛选项，移除 `STAGES` 引入、`stages` / `activeStage` / `stageScrollInto` 数据项、`onStage` 事件与 `apply()` 中按 `minMonths` 的阶段过滤，删除第二行 chip 与 `.chip-stage` 样式，`header-placeholder` 366rpx → 298rpx；空态文案改「换个品类或关键词看看」，`clearFilter()` 只重置品类与关键词。食谱列表页自身的阶段筛选、`<6` 月龄引导态与卡片月龄标签均不变。
 
 ### 2.5 食谱列表纳入（FR-61 / D61）
 
@@ -109,7 +112,7 @@
 
 - 位置：固定头部与品类 chip 之间，单行引导条；左「面食是食谱的一部分」，右「查看全部食谱 →」
 - 跳转：`wx.navigateTo({ url: '/pages/recipe-list/recipe-list' })`，不带参数、不预置筛选、不写死静态总数
-- 返回：`navigateTo` 不销毁 tab 页，原品类 / 月龄 / 关键词与滚动位置保持
+- 返回：`navigateTo` 不销毁 tab 页，原品类 / 关键词与滚动位置保持
 - 本期不做反向专属入口、不做 `?from=noodle` 埋点参数
 
 ### 2.7 百科迁移（FR-54）

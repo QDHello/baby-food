@@ -2,7 +2,7 @@
   padding-bottom: 40rpx;
 }
 
-/* 固定头部：搜索 80 + 排序说明 34 + 引导条 64 + 两行 chip 各 60，含间距共 366rpx */
+/* 固定头部：搜索 80 + 排序说明 34 + 引导条 64 + 一行 chip 68，含间距共 298rpx */
 .fixed-header {
   position: fixed;
   top: 0;
@@ -14,7 +14,7 @@
   box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.08);
 }
 .header-placeholder {
-  height: 366rpx;
+  height: 298rpx;
 }
 .search-bar {
   margin: 24rpx 24rpx 0;
@@ -85,15 +85,6 @@
   color: #fff;
   font-weight: 600;
 }
-.chip-stage {
-  background: #F5F5F5;
-  color: #888;
-}
-.chip-stage.active {
-  background: linear-gradient(135deg, #95DE64, #52C41A);
-  color: #fff;
-}
-
 .noodle-list {
   margin: 16rpx 24rpx;
 }

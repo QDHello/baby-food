@@ -1,6 +1,6 @@
 <view class="page">
 
-  <!-- 固定头部：搜索 + 排序说明 + 全集引导条（FR-65）+ 品类/月龄 chip -->
+  <!-- 固定头部：搜索 + 排序说明 + 全集引导条（FR-65）+ 品类 chip -->
   <view class="fixed-header">
     <view class="search-bar">
       <input
@@ -37,24 +37,6 @@
       </view>
     </scroll-view>
 
-    <scroll-view scroll-x class="chip-scroll" show-scrollbar="{{false}}" scroll-into-view="{{stageScrollInto}}" scroll-with-animation>
-      <view class="chips">
-        <view
-          class="chip chip-stage {{activeStage === '' ? 'active' : ''}}"
-          id="stage-all"
-          data-stage=""
-          bindtap="onStage"
-        >全部月龄</view>
-        <view
-          class="chip chip-stage {{activeStage === item.key ? 'active' : ''}}"
-          id="stage-{{item.key}}"
-          wx:for="{{stages}}"
-          wx:key="key"
-          data-stage="{{item.key}}"
-          bindtap="onStage"
-        >{{item.label}}</view>
-      </view>
-    </scroll-view>
   </view>
   <view class="header-placeholder"></view>
 
@@ -76,7 +58,7 @@
   <view class="state-card" wx:elif="{{state === 'empty'}}">
     <view class="state-emoji">🔍</view>
     <view class="state-title">没有找到匹配的面点</view>
-    <view class="state-desc">换个品类或月龄看看</view>
+    <view class="state-desc">换个品类或关键词看看</view>
     <view class="state-btn" bindtap="clearFilter">一键清空筛选</view>
   </view>
 
