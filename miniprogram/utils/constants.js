@@ -44,6 +44,17 @@ const DIFFICULTY = {
   hard: { key: 'hard', label: '较难', color: 'tag-red' }
 };
 
+// 面食品类（五期）：chip 顺序固定，前三者为核心品类；内容编撰同序，统一馒头优先
+// 注意：key 'noodle' 是品类键，与条目上的 category:'noodle' 作用域不同，二者不冲突
+const NOODLE_TYPES = [
+  { key: 'mantou',  label: '馒头·花卷', core: true  },
+  { key: 'baozi',   label: '包子',      core: true  },
+  { key: 'bing',    label: '饼类',      core: true  },
+  { key: 'jiaozi',  label: '饺子·馄饨', core: false },
+  { key: 'noodle',  label: '面条·面片', core: false },
+  { key: 'other',   label: '其他面点',  core: false }
+];
+
 // 喂养反应（key 用于样式类名，label 用于展示）
 const REACTIONS = [
   { key: 'none', label: '无' },
@@ -68,4 +79,4 @@ const RISK_LEVELS = { '低': 'low', '中': 'mid', '高': 'high' };
 // 分享卡片统一封面图（5:4）
 const SHARE_IMAGE = '/images/share/share-cover.jpg';
 
-module.exports = { STAGES, ALLERGENS, MAJOR_ALLERGENS, ALLERGEN_EXPANSION, expandAllergens, DIFFICULTY, REACTIONS, MEALS, MEAL_LABEL, MEAL_ORDER, RISK_LEVELS, SHARE_IMAGE };
+module.exports = { STAGES, ALLERGENS, MAJOR_ALLERGENS, ALLERGEN_EXPANSION, expandAllergens, DIFFICULTY, NOODLE_TYPES, REACTIONS, MEALS, MEAL_LABEL, MEAL_ORDER, RISK_LEVELS, SHARE_IMAGE };
