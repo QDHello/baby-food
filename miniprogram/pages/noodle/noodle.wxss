@@ -1,175 +1,266 @@
+/* 面点页：奶油纸感 × 克制的波普糖点（本页局部，不动 app.wxss） */
 .page {
-  padding-bottom: 40rpx;
+  background: #F7F8F4;
+  padding-bottom: 32rpx;
 }
 
-/* 固定头部：搜索 80 + 排序说明 34 + 引导条 64 + 一行 chip 68，含间距共 298rpx */
+/* 固定头部 3 段：搜索 20+72=92 / 引导条 20+68=88 / chip 20+64=84 / padding-bottom 20 → 284rpx */
 .fixed-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 10;
-  background: #fff;
-  padding-bottom: 12rpx;
-  box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.08);
+  background: #FFFFFF;
+  padding-bottom: 20rpx;
+  box-shadow: 0 2rpx 0 #E8EBE3;
 }
 .header-placeholder {
-  height: 298rpx;
+  height: 284rpx;
 }
 .search-bar {
-  margin: 24rpx 24rpx 0;
+  margin: 20rpx 24rpx 0;
 }
 .search-input {
-  background: #fff;
-  border: 2rpx solid #52C41A;
-  border-radius: 40rpx;
-  height: 80rpx;
-  padding: 0 40rpx;
+  background: #F1F3EC;
+  border: 2rpx solid transparent;
+  border-radius: 999rpx;
+  height: 72rpx;
+  padding: 0 24rpx;
   font-size: 28rpx;
+  color: #222823;
   box-sizing: border-box;
 }
-.sort-hint {
-  height: 34rpx;
-  line-height: 34rpx;
-  margin: 8rpx 24rpx 0;
-  font-size: 24rpx;
-  color: #999;
+.search-ph {
+  color: #5B625B;
+  font-size: 28rpx;
 }
 
 /* FR-65 全集引导条：单行，不挤压搜索框，随固定头部常驻 */
 .all-recipes-bar {
-  height: 64rpx;
-  margin: 8rpx 24rpx 0;
+  height: 68rpx;
+  margin: 20rpx 24rpx 0;
   padding: 0 24rpx;
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #F0F6E8;
-  border-radius: 16rpx;
+  background: #FFF6E3;
+  border: 2rpx solid #FFE9BE;
+  border-radius: 20rpx;
 }
 .bar-text {
   font-size: 26rpx;
-  color: #666;
+  color: #5B625B;
 }
 .bar-link {
   font-size: 26rpx;
-  color: #52C41A;
   font-weight: 600;
+  color: #2E7D0C;
 }
 
+/* 品类 chip：右侧渐隐装饰层不吃点击 */
+.chip-wrap {
+  position: relative;
+}
 .chip-scroll {
   white-space: nowrap;
-  height: 68rpx;
-  padding: 8rpx 0 0;
+  height: 64rpx;
+  margin-top: 20rpx;
+  padding: 0;
   box-sizing: border-box;
 }
 .chips {
   display: inline-flex;
-  padding: 0 24rpx;
+  padding: 0 32rpx 0 24rpx;
 }
 .chip {
   display: inline-flex;
   align-items: center;
-  height: 60rpx;
-  padding: 0 32rpx;
-  background: #F0F6E8;
-  color: #52C41A;
-  border-radius: 32rpx;
-  font-size: 26rpx;
+  height: 56rpx;
+  padding: 0 24rpx;
   margin-right: 16rpx;
+  background: #F1F3EC;
+  color: #5B625B;
+  font-size: 26rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid transparent;
   box-sizing: border-box;
 }
 .chip.active {
-  background: linear-gradient(135deg, #95DE64, #52C41A);
-  color: #fff;
-  font-weight: 600;
+  background: #2E7D0C;
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: underline;
+  border: 2rpx solid #2E7D0C;
+  box-shadow: 0 4rpx 12rpx rgba(34,40,35,0.05);
 }
+.chip-fade {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 48rpx;
+  height: 64rpx;
+  background: linear-gradient(90deg, rgba(247,248,244,0), #F7F8F4);
+  pointer-events: none;
+}
+
+/* 列表：5 张浮卡合为 1 个白容器 + 2rpx 分隔线 */
 .noodle-list {
-  margin: 16rpx 24rpx;
+  margin: 24rpx 24rpx;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(34,40,35,0.05);
 }
 .noodle-row {
   display: flex;
   align-items: center;
-  background: #fff;
-  border-radius: 24rpx;
-  padding: 28rpx;
-  margin-bottom: 20rpx;
-  box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.06);
+  padding: 24rpx;
+  min-height: 148rpx;
+  box-sizing: border-box;
+  border-bottom: 2rpx solid #EFF1EB;
+}
+.noodle-row:last-child {
+  border-bottom: none;
+}
+.row-hover {
+  background: #F1F3EC;
 }
 .noodle-emoji {
-  font-size: 64rpx;
   width: 100rpx;
   height: 100rpx;
-  background: #E4F3D7;
   border-radius: 20rpx;
+  font-size: 56rpx;
+  background: #FFF0D6;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: inset 0 -4rpx 0 rgba(34,40,35,0.04);
 }
+/* 6 色糖霜底：同明度低饱和，按 NOODLE_TYPES 的 key 轮转 */
+.emoji-mantou { background: #FFF0D6; }
+.emoji-baozi { background: #FFE9E2; }
+.emoji-bing { background: #E6F1FF; }
+.emoji-jiaozi { background: #E6F4E9; }
+.emoji-noodle { background: #F1EAFF; }
+.emoji-other { background: #F1F3EC; }
 .row-info {
   flex: 1;
-  margin-left: 20rpx;
+  margin-left: 24rpx;
   overflow: hidden;
 }
 .noodle-title {
-  font-size: 30rpx;
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #222823;
+}
+.title-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 .fav-badge {
-  color: #e53935;
+  color: #D9532F;
   font-size: 26rpx;
+  font-weight: 700;
   margin-left: 8rpx;
+  flex-shrink: 0;
 }
 .noodle-desc {
-  font-size: 24rpx;
-  color: #999;
-  margin-top: 4rpx;
+  font-size: 26rpx;
+  color: #5B625B;
+  line-height: 1.5;
+  margin-top: 8rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .row-tags {
-  margin-top: 10rpx;
+  margin-top: 12rpx;
+}
+/* 双标签语义分流：琥珀=月龄 / 中性=品类（本页覆盖 app.wxss 同名类） */
+.tag {
+  display: inline-block;
+  background: #FFF3DE;
+  color: #965F00;
+  font-size: 22rpx;
+  font-weight: 500;
+  padding: 4rpx 16rpx;
+  border-radius: 12rpx;
+  margin-right: 12rpx;
+}
+.tag-green {
+  background: #F1F3EC;
+  color: #5B625B;
 }
 .row-arrow {
-  color: #ccc;
-  font-size: 40rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-top: 3rpx solid #788177;
+  border-right: 3rpx solid #788177;
+  transform: rotate(45deg);
   margin-left: 12rpx;
+  flex-shrink: 0;
 }
 .list-end {
   text-align: center;
-  padding: 24rpx 0 40rpx;
+  padding: 24rpx 0 32rpx;
   font-size: 24rpx;
-  color: #bbb;
+  color: #5B625B;
+}
+.end-num {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #5B625B;
 }
 
 /* 三态引导 */
 .state-card {
   margin: 60rpx 40rpx;
   padding: 60rpx 40rpx;
-  background: #fff;
-  border-radius: 24rpx;
+  background: #FFFFFF;
+  border-radius: 28rpx;
   text-align: center;
-  box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.06);
+  box-shadow: 0 4rpx 16rpx rgba(34,40,35,0.05);
+}
+.state-emoji-wrap {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: #FFF0D6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
 }
 .state-emoji {
   font-size: 88rpx;
 }
 .state-title {
   font-size: 32rpx;
-  font-weight: 700;
-  margin-top: 16rpx;
+  font-weight: 600;
+  color: #222823;
+  margin-top: 24rpx;
 }
 .state-desc {
   font-size: 26rpx;
-  color: #999;
+  color: #5B625B;
+  line-height: 1.6;
   margin-top: 12rpx;
 }
 .state-btn {
   display: inline-block;
   margin-top: 32rpx;
-  padding: 16rpx 48rpx;
-  border-radius: 40rpx;
-  background: linear-gradient(135deg, #95DE64, #52C41A);
-  color: #fff;
+  padding: 22rpx 48rpx;
+  border-radius: 999rpx;
+  background: #2E7D0C;
+  color: #FFFFFF;
   font-size: 28rpx;
+  font-weight: 600;
 }

@@ -1,62 +1,65 @@
 <view class="page">
 
-  <!-- 固定头部：搜索 + 排序说明 + 全集引导条（FR-65）+ 品类 chip -->
+  <!-- 固定头部：搜索 + 全集引导条（FR-65）+ 品类 chip -->
   <view class="fixed-header">
     <view class="search-bar">
       <input
         class="search-input"
         placeholder="搜面食名称/食材"
+        placeholder-class="search-ph"
         value="{{keyword}}"
         bindinput="onSearch"
         confirm-type="search"
       />
     </view>
-    <view class="sort-hint">按品类顺序排列 · 馒头优先</view>
 
     <view class="all-recipes-bar" bindtap="goAllRecipes">
       <text class="bar-text">面食是食谱的一部分</text>
       <text class="bar-link">查看全部食谱 →</text>
     </view>
 
-    <scroll-view scroll-x class="chip-scroll" show-scrollbar="{{false}}" scroll-into-view="{{typeScrollInto}}" scroll-with-animation>
-      <view class="chips">
-        <view
-          class="chip {{activeType === '' ? 'active' : ''}}"
-          id="type-all"
-          data-type=""
-          bindtap="onType"
-        >全部</view>
-        <view
-          class="chip {{activeType === item.key ? 'active' : ''}}"
-          id="type-{{item.key}}"
-          wx:for="{{types}}"
-          wx:key="key"
-          data-type="{{item.key}}"
-          bindtap="onType"
-        >{{item.label}}</view>
-      </view>
-    </scroll-view>
+    <view class="chip-wrap">
+      <scroll-view scroll-x class="chip-scroll" show-scrollbar="{{false}}" scroll-into-view="{{typeScrollInto}}" scroll-with-animation>
+        <view class="chips">
+          <view
+            class="chip {{activeType === '' ? 'active' : ''}}"
+            id="type-all"
+            data-type=""
+            bindtap="onType"
+          >全部</view>
+          <view
+            class="chip {{activeType === item.key ? 'active' : ''}}"
+            id="type-{{item.key}}"
+            wx:for="{{types}}"
+            wx:key="key"
+            data-type="{{item.key}}"
+            bindtap="onType"
+          >{{item.label}}</view>
+        </view>
+      </scroll-view>
+      <view class="chip-fade"></view>
+    </view>
 
   </view>
   <view class="header-placeholder"></view>
 
   <!-- 三态：无宝宝 / <6 月龄 / 筛选无结果 -->
   <view class="state-card" wx:if="{{state === 'noBaby'}}">
-    <view class="state-emoji">👶</view>
+    <view class="state-emoji-wrap"><view class="state-emoji">👶</view></view>
     <view class="state-title">还没有宝宝档案</view>
     <view class="state-desc">先创建宝宝档案，再看适合的面点</view>
     <view class="state-btn" bindtap="goBaby">去创建档案</view>
   </view>
 
   <view class="state-card" wx:elif="{{state === 'under6'}}">
-    <view class="state-emoji">🍼</view>
+    <view class="state-emoji-wrap"><view class="state-emoji">🍼</view></view>
     <view class="state-title">先以奶为主</view>
     <view class="state-desc">当前阶段还没有开放辅食记录，可以先逛逛食谱大全</view>
     <view class="state-btn" bindtap="goAllRecipes">查看全部食谱</view>
   </view>
 
   <view class="state-card" wx:elif="{{state === 'empty'}}">
-    <view class="state-emoji">🔍</view>
+    <view class="state-emoji-wrap"><view class="state-emoji">🔍</view></view>
     <view class="state-title">没有找到匹配的面点</view>
     <view class="state-desc">换个品类或关键词看看</view>
     <view class="state-btn" bindtap="clearFilter">一键清空筛选</view>
@@ -65,23 +68,20 @@
   <!-- 卡片列表 -->
   <block wx:else>
     <view class="noodle-list">
-      <view class="noodle-row" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goRecipe">
-        <view class="noodle-emoji">{{item.emoji}}</view>
+      <view class="noodle-row" hover-class="row-hover" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goRecipe">
+        <view class="noodle-emoji emoji-{{item.noodleType}}">{{item.emoji}}</view>
         <view class="row-info">
-          <view class="noodle-title">
-            {{item.title}}
-            <text class="fav-badge" wx:if="{{item.isFav}}">♥</text>
-          </view>
+          <view class="noodle-title"><text class="title-text">{{item.title}}</text><text class="fav-badge" wx:if="{{item.isFav}}">♥</text></view>
           <view class="noodle-desc">{{item.desc}}</view>
           <view class="row-tags">
             <text class="tag">{{item.minMonths}}-{{item.maxMonths}}月</text>
             <text class="tag tag-green">{{item.typeLabel}}</text>
           </view>
         </view>
-        <view class="row-arrow">›</view>
+        <view class="row-arrow"></view>
       </view>
     </view>
-    <view class="list-end">共 {{total}} 道面食</view>
+    <view class="list-end">共 <text class="end-num">{{total}}</text> 道面食 · 按品类顺序排列</view>
   </block>
 
 </view>

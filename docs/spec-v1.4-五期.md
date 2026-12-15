@@ -89,7 +89,7 @@
 
 ### 2.4 面点专题页（FR-51 / FR-58 / FR-56 / FR-59 / FR-64）
 
-- 自上而下：固定头部（搜索框 + 排序说明）→ 全集引导条（FR-65）→ 品类 chip → 小麦提示条 → 卡片列表 →「共 N 道面食」
+- 自上而下：固定头部（搜索框）→ 全集引导条（FR-65）→ 品类 chip → 小麦提示条 → 卡片列表 →「共 N 道面食 · 按品类顺序排列」
 - 数据源 `listNoodles()`，不直接 require `data/mock.js`；归拢条目由聚合层补 `noodleType` / `category` 后再进 chip 过滤
 - 品类按 `NOODLE_TYPES` 固定顺序：**全部 → 馒头·花卷 → 包子 → 饼类 → 饺子·馄饨 → 面条·面片 → 其他面点**，三个 `core:true` 排最前；内容编撰同序，统一馒头优先
 - 搜索 300ms 防抖 + 字段投影；切 chip 取消未执行搜索；`onHide` 冲刷、`onUnload` 清定时器
@@ -97,9 +97,11 @@
 - 三态：无宝宝 / <6 月龄 / 筛选无结果；<6 月龄只做引导态，与 `canAddSolidFood` 同口径
 - 小麦提示为**信息标识**，不强制隐藏、不替家长做喂养决策
 
-**S2 骨架实现注记（2026-12-15）**：`pages/noodle/noodle.{js,json,wxml,wxss}` 已建，固定头部含搜索框、排序说明「按品类顺序排列 · 馒头优先」、FR-65 引导条、品类 chip，`header-placeholder` 298rpx；品类 chip 由 `listNoodles()` 统计生成，空类目自动隐藏、顺序同 `NOODLE_TYPES`；搜索 300ms 防抖 + 字段投影（`hasWheat` / `noodleType` / `typeLabel` 已投影，含小麦标识与「只看无小麦」留 S4）；切 chip 取消未执行搜索并回顶，`onHide` 冲刷、`onUnload` 清定时器；三态为无宝宝 / <6 月龄（`canAddSolidFood` 同口径）/ 筛选无结果（一键清空）。`onShow` 只重跑 `apply()`，从食谱大全返回后筛选条件保持。
+**S2 骨架实现注记（2026-12-15）**：`pages/noodle/noodle.{js,json,wxml,wxss}` 已建，固定头部含搜索框、FR-65 引导条、品类 chip（排序说明独立行已移除，原「按品类顺序排列 · 馒头优先」并入列表结尾「共 N 道面食 · 按品类顺序排列」），`header-placeholder` 284rpx；品类 chip 由 `listNoodles()` 统计生成，空类目自动隐藏、顺序同 `NOODLE_TYPES`；搜索 300ms 防抖 + 字段投影（`hasWheat` / `noodleType` / `typeLabel` 已投影，含小麦标识与「只看无小麦」留 S4）；切 chip 取消未执行搜索并回顶，`onHide` 冲刷、`onUnload` 清定时器；三态为无宝宝 / <6 月龄（`canAddSolidFood` 同口径）/ 筛选无结果（一键清空）。`onShow` 只重跑 `apply()`，从食谱大全返回后筛选条件保持。
 
-**月龄 chip 移除（2026-12-15）**：面点页取消月龄 tab 筛选项，移除 `STAGES` 引入、`stages` / `activeStage` / `stageScrollInto` 数据项、`onStage` 事件与 `apply()` 中按 `minMonths` 的阶段过滤，删除第二行 chip 与 `.chip-stage` 样式，`header-placeholder` 366rpx → 298rpx；空态文案改「换个品类或关键词看看」，`clearFilter()` 只重置品类与关键词。食谱列表页自身的阶段筛选、`<6` 月龄引导态与卡片月龄标签均不变。
+**月龄 chip 移除（2026-12-15）**：面点页取消月龄 tab 筛选项，移除 `STAGES` 引入、`stages` / `activeStage` / `stageScrollInto` 数据项、`onStage` 事件与 `apply()` 中按 `minMonths` 的阶段过滤，删除第二行 chip 与 `.chip-stage` 样式；排序说明独立行亦已移除、并入列表结尾，固定头部收至 284rpx，`header-placeholder` 284rpx；空态文案改「换个品类或关键词看看」，`clearFilter()` 只重置品类与关键词。食谱列表页自身的阶段筛选、`<6` 月龄引导态与卡片月龄标签均不变。
+
+**视觉优化（2026-12-15）**：奶油纸感 × 克制的波普糖点——暖白 `#F7F8F4` 纸面 + 中性 hairline，主绿收敛到深绿实底 `#2E7D0C` 与激活 chip/跨页链；5 张浮卡合为 1 个白容器 + 2rpx 分隔线 + `hover-class`；emoji 按 `noodleType` 轮转 6 色糖霜底；双标签语义分流（琥珀=月龄 / 中性=品类）；激活 chip 加下划线满足非颜色区分；固定头部 284rpx。仅 `noodle.wxml` / `noodle.wxss` 与本 spec / PRD 的口径回写改动，JS / 全局样式 / 图片资源零改动。
 
 ### 2.5 食谱列表纳入（FR-61 / D61）
 
