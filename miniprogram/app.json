@@ -34,10 +34,10 @@
         "selectedIconPath": "images/tabbar/home-active.png"
       },
       {
-        "pagePath": "pages/wiki/wiki",
-        "text": "百科",
-        "iconPath": "images/tabbar/wiki.png",
-        "selectedIconPath": "images/tabbar/wiki-active.png"
+        "pagePath": "pages/noodle/noodle",
+        "text": "面点",
+        "iconPath": "images/tabbar/noodle.png",
+        "selectedIconPath": "images/tabbar/noodle-active.png"
       },
       {
         "pagePath": "pages/record/record",

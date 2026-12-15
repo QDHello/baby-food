@@ -131,7 +131,7 @@
 | S0 | 需求落入 `docs/` + 新建本 spec + 开 `feature/1.4.0`（基于已推送的 `feature/1.2.0`） | 已完成 2026-12-11 |
 | S1 | `data/noodles.js` 编撰（统一馒头优先）+ `data/noodle-legacy.js` 10 条白名单 + `NOODLE_TYPES`（馒头首位） | 已完成 2026-12-15：新建 28 道（馒头·花卷 9 / 包子 8 / 饼类 6 / 饺子·馄饨 2 / 面条·面片 1 / 其他面点 2），面点页数据合计 38 道；同日按家长已做清单收拢馒头批次 |
 | S2 | `services/recipes.js` 聚合层 + 7 处消费点 + 面点页骨架（含 FR-65 入口） | 已完成 2026-12-15：聚合层 4 个出口（`listAll` 167 / `listNoodles` 38）、7 处消费点全接、`pages/noodle` 四件套骨架（chip / 搜索 / 三态 / FR-65 `navigateTo`），并在 `app.json` 的 `pages` 注册；tabBar 改造与百科迁移留 S3 |
-| S3 | tabBar 改造 + 图标 + 百科迁移 + 首页跳转修复 + 食谱列表纳入 + FR-65 联调 | 待开发 |
+| S3 | tabBar 改造 + 图标 + 百科迁移 + 首页跳转修复 + 食谱列表纳入 + FR-65 联调 | 已完成 2026-12-15：`tabBar[1]` 改「面点」并新增 `noodle.png` / `noodle-active.png`（243×243 RGBA，纯色剪影 + 负形褶皱，配色对齐现有）；首页 `goWiki` 改 `navigateTo`，百科分享 path / 标题 / 「我的」页均不动；食谱列表 `listAll()` 混排与 FR-65 `navigateTo` 静态联调 0 错误 |
 | S4 | 过敏提示 + 分享 + 7 处回归 + 一致性用例 + 真机验收 + 本 spec 同步 | 待开发 |
 
 ---

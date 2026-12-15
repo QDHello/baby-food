@@ -231,6 +231,7 @@ Page({
     wx.navigateTo({ url: '/pages/record-add/record-add' });
   },
   goWiki() {
-    wx.switchTab({ url: '/pages/wiki/wiki' });
+    // 五期：百科已移出 tabBar 降级为普通页，必须 navigateTo（switchTab 会静默失败）
+    wx.navigateTo({ url: '/pages/wiki/wiki' });
   }
 });
