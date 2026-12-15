@@ -1,5 +1,5 @@
 // 一周菜单页（三期 FR-30~35，规格见 docs/spec-v1.2-三期.md）
-const { RECIPES } = require('../../data/mock');
+const { findRecipe } = require('../../services/recipes');
 const { calcMonthAge, formatDate } = require('../../utils/util');
 const { SHARE_IMAGE } = require('../../utils/constants');
 const menuService = require('../../services/menu');
@@ -80,7 +80,7 @@ Page({
       const dateStr = formatDate(date);
       const cells = meals.map((meal) => {
         const rid = (days[d] || {})[meal];
-        const recipe = rid ? RECIPES.find((r) => r.id === rid) : null;
+        const recipe = rid ? findRecipe(rid) : null;
         return {
           meal,
           mealLabel: menuService.MEAL_LABELS[meal],

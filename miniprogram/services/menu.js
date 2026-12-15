@@ -1,7 +1,7 @@
 // 一周菜单本地数据服务（按宝宝维度隔离；云开发接入后映射 baby_menus 表）
 // storage 键：babyfood_menu_{babyId}，结构 { weekStart: 'YYYY-MM-DD', days: { mon~sun: { meal: recipeId } } }
 // 口径：月龄适用 = 起始月归属（同食谱列表页 tab）；过敏冲突 = recipe.allergens ∩ baby.allergens（同详情页横幅）
-const { RECIPES } = require('../data/mock');
+const { listAll, findRecipe } = require('./recipes');
 const { STAGES, expandAllergens } = require('../utils/constants');
 const { calcMonthAge, formatDate } = require('../utils/util');
 const favorites = require('./favorites');
@@ -104,7 +104,7 @@ function applicableRecipes(baby, excludeIds) {
   const { months } = calcMonthAge(baby.birthday);
   if (months < 6) return [];
   const stage = stageOfBaby(baby);
-  return RECIPES.filter((r) =>
+  return listAll().filter((r) =>
     r.minMonths >= stage.min && r.minMonths < stage.max &&
     !hasConflict(r, baby) && !(excludeIds || []).includes(r.id)
   );
@@ -116,7 +116,7 @@ function listPool(baby) {
   if (!baby) return { favPool: [], appPool: [] };
   const allergyIds = allergyRecipeIds(baby.id);
   const favs = favorites.getFavorites(baby.id)
-    .map((f) => RECIPES.find((r) => r.id === f.id))
+    .map((f) => findRecipe(f.id))
     .filter((r) => r && !hasConflict(r, baby) && !allergyIds.includes(r.id));
   const appPool = applicableRecipes(baby, favs.map((r) => r.id).concat(allergyIds));
   return { favPool: favs, appPool };

@@ -1,4 +1,4 @@
-const { RECIPES } = require('../../data/mock');
+const { findRecipe } = require('../../services/recipes');
 const favorites = require('../../services/favorites');
 const { SHARE_IMAGE } = require('../../utils/constants');
 
@@ -49,7 +49,7 @@ Page({
     // 全量数据缓存在页面实例，data 只放当前已渲染的分页
     this._allList = favorites
       .getFavorites(baby.id)
-      .map((f) => RECIPES.find((r) => r.id === f.id))
+      .map((f) => findRecipe(f.id))
       .filter(Boolean)
       .map((r) => ({
         id: r.id,

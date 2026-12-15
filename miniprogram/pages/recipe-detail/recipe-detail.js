@@ -1,4 +1,4 @@
-const { RECIPES } = require('../../data/mock');
+const { findRecipe } = require('../../services/recipes');
 const { DIFFICULTY, expandAllergens } = require('../../utils/constants');
 const { canAddSolidFood, MIN_SOLID_MONTHS } = require('../../utils/util');
 const favorites = require('../../services/favorites');
@@ -13,7 +13,7 @@ Page({
   },
 
   onLoad(options) {
-    const recipe = RECIPES.find((r) => r.id === options.id);
+    const recipe = findRecipe(options.id);
     if (!recipe) {
       wx.showToast({ title: '食谱不存在', icon: 'none' });
       setTimeout(() => wx.navigateBack(), 800);

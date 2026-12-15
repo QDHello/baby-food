@@ -1,0 +1,184 @@
+.page {
+  padding-bottom: 40rpx;
+}
+
+/* 固定头部：搜索 80 + 排序说明 34 + 引导条 64 + 两行 chip 各 60，含间距共 366rpx */
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: #fff;
+  padding-bottom: 12rpx;
+  box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.08);
+}
+.header-placeholder {
+  height: 366rpx;
+}
+.search-bar {
+  margin: 24rpx 24rpx 0;
+}
+.search-input {
+  background: #fff;
+  border: 2rpx solid #52C41A;
+  border-radius: 40rpx;
+  height: 80rpx;
+  padding: 0 40rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+.sort-hint {
+  height: 34rpx;
+  line-height: 34rpx;
+  margin: 8rpx 24rpx 0;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* FR-65 全集引导条：单行，不挤压搜索框，随固定头部常驻 */
+.all-recipes-bar {
+  height: 64rpx;
+  margin: 8rpx 24rpx 0;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F0F6E8;
+  border-radius: 16rpx;
+}
+.bar-text {
+  font-size: 26rpx;
+  color: #666;
+}
+.bar-link {
+  font-size: 26rpx;
+  color: #52C41A;
+  font-weight: 600;
+}
+
+.chip-scroll {
+  white-space: nowrap;
+  height: 68rpx;
+  padding: 8rpx 0 0;
+  box-sizing: border-box;
+}
+.chips {
+  display: inline-flex;
+  padding: 0 24rpx;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 60rpx;
+  padding: 0 32rpx;
+  background: #F0F6E8;
+  color: #52C41A;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  margin-right: 16rpx;
+  box-sizing: border-box;
+}
+.chip.active {
+  background: linear-gradient(135deg, #95DE64, #52C41A);
+  color: #fff;
+  font-weight: 600;
+}
+.chip-stage {
+  background: #F5F5F5;
+  color: #888;
+}
+.chip-stage.active {
+  background: linear-gradient(135deg, #95DE64, #52C41A);
+  color: #fff;
+}
+
+.noodle-list {
+  margin: 16rpx 24rpx;
+}
+.noodle-row {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.06);
+}
+.noodle-emoji {
+  font-size: 64rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: #E4F3D7;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.row-info {
+  flex: 1;
+  margin-left: 20rpx;
+  overflow: hidden;
+}
+.noodle-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+.fav-badge {
+  color: #e53935;
+  font-size: 26rpx;
+  margin-left: 8rpx;
+}
+.noodle-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+.row-tags {
+  margin-top: 10rpx;
+}
+.row-arrow {
+  color: #ccc;
+  font-size: 40rpx;
+  margin-left: 12rpx;
+}
+.list-end {
+  text-align: center;
+  padding: 24rpx 0 40rpx;
+  font-size: 24rpx;
+  color: #bbb;
+}
+
+/* 三态引导 */
+.state-card {
+  margin: 60rpx 40rpx;
+  padding: 60rpx 40rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.06);
+}
+.state-emoji {
+  font-size: 88rpx;
+}
+.state-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-top: 16rpx;
+}
+.state-desc {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 12rpx;
+}
+.state-btn {
+  display: inline-block;
+  margin-top: 32rpx;
+  padding: 16rpx 48rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(135deg, #95DE64, #52C41A);
+  color: #fff;
+  font-size: 28rpx;
+}

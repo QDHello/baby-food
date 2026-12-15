@@ -1,4 +1,4 @@
-const { RECIPES } = require('../../data/mock');
+const { listAll } = require('../../services/recipes');
 const feeding = require('../../services/feeding');
 const customRecipe = require('../../services/custom-recipe');
 const { genId, formatDate, canAddSolidFood, calcMonthAge } = require('../../utils/util');
@@ -24,7 +24,7 @@ function guessFeedTime() {
 
 Page({
   data: {
-    recipes: RECIPES,
+    recipes: listAll(),
     recipeIndex: -1,
     recipe: null,
     date: '',
@@ -55,11 +55,11 @@ Page({
     if (options.logId) {
       const log = feeding.getLog(options.logId);
       if (log) {
-        const recipeIndex = RECIPES.findIndex((r) => r.id === log.recipeId);
+        const recipeIndex = listAll().findIndex((r) => r.id === log.recipeId);
         const mealIndex = MEALS.findIndex((m) => m.key === (log.meal || 'lunch'));
-        // 自定义食谱不在 RECIPES 中，必须合并本地自定义列表一起查，
+        // 自定义食谱不在聚合层全集内，必须合并本地自定义列表一起查，
         // 否则编辑时 recipe 为 null，保存会被「请选择食谱」拦截
-        const source = RECIPES.concat(customRecipe.list());
+        const source = listAll().concat(customRecipe.list());
         let editRecipe = source.find((r) => r.id === log.recipeId) || null;
         // 自定义食谱已被删除时，用记录里存下来的标题兜底，保证旧记录仍可编辑
         if (!editRecipe && log.recipeId) {
@@ -98,12 +98,12 @@ Page({
 
     let recipeIndex = -1;
     if (options.recipeId) {
-      recipeIndex = RECIPES.findIndex((r) => r.id === options.recipeId);
+      recipeIndex = listAll().findIndex((r) => r.id === options.recipeId);
     }
     this.setData({
       recipeIndex,
-      recipe: recipeIndex >= 0 ? RECIPES[recipeIndex] : null,
-      recipeKeyword: recipeIndex >= 0 ? RECIPES[recipeIndex].title : '',
+      recipe: recipeIndex >= 0 ? listAll()[recipeIndex] : null,
+      recipeKeyword: recipeIndex >= 0 ? listAll()[recipeIndex].title : '',
       date: today,
       today,
       mealIndex: MEALS.findIndex((m) => m.key === guessMeal()),
@@ -120,14 +120,14 @@ Page({
     });
   },
 
-  // 奶类食谱（0-6 月龄小月龄记录用）：统一走 RECIPES 数据流，统计/列表天然兼容
+  // 奶类食谱（0-6 月龄小月龄记录用）：统一走聚合层数据流，统计/列表天然兼容
   milkRecipes() {
-    return RECIPES.filter((r) => (r.tags || []).includes('奶类'));
+    return listAll().filter((r) => (r.tags || []).includes('奶类'));
   },
 
   // 食谱搜索：内置 + 自定义，按名称/食材/标签过滤
   allRecipes() {
-    return RECIPES.concat(customRecipe.list());
+    return listAll().concat(customRecipe.list());
   },
   filterRecipes(keyword) {
     const kw = (keyword || '').trim();
@@ -188,7 +188,7 @@ Page({
     if (!recipe) return;
     this.setData({
       recipe,
-      recipeIndex: RECIPES.indexOf(recipe),
+      recipeIndex: listAll().indexOf(recipe),
       recipeKeyword: recipe.title,
       showRecipePicker: false
     });

@@ -2,6 +2,7 @@
   "pages": [
     "pages/index/index",
     "pages/wiki/wiki",
+    "pages/noodle/noodle",
     "pages/record/record",
     "pages/mine/mine",
     "pages/recipe-list/recipe-list",

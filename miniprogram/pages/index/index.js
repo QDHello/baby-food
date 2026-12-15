@@ -1,4 +1,4 @@
-const { RECIPES } = require('../../data/mock');
+const { listAll } = require('../../services/recipes');
 const feeding = require('../../services/feeding');
 const { calcMonthAge, getStage, formatAge, canAddSolidFood, MIN_SOLID_MONTHS, formatDate } = require('../../utils/util');
 const { REACTIONS, MEAL_LABEL, MEAL_ORDER, SHARE_IMAGE } = require('../../utils/constants');
@@ -111,7 +111,7 @@ Page({
         recommendTitle: '适合 ' + baby.name + '（' + months + '月龄）',
         recommendHint: ''
       });
-      this.recommendPool = RECIPES.filter((r) => months >= r.minMonths && months <= r.maxMonths);
+      this.recommendPool = listAll().filter((r) => months >= r.minMonths && months <= r.maxMonths);
       poolKey = baby.id + ':' + months + ':' + this.recommendPool.map((r) => r.id).join(',');
     } else {
       this.setData({
@@ -121,7 +121,7 @@ Page({
         recommendTitle: '本月精选辅食',
         recommendHint: '设置宝宝月龄，推荐更精准'
       });
-      this.recommendPool = RECIPES.slice();
+      this.recommendPool = listAll().slice();
       poolKey = 'no-baby';
     }
 

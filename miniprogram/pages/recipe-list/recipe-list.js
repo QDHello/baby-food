@@ -1,4 +1,4 @@
-const { RECIPES } = require('../../data/mock');
+const { listAll } = require('../../services/recipes');
 const { STAGES, SHARE_IMAGE } = require('../../utils/constants');
 const { calcMonthAge } = require('../../utils/util');
 const favorites = require('../../services/favorites');
@@ -119,7 +119,7 @@ Page({
 
   apply() {
     const { activeStage, keyword } = this.data;
-    let list = RECIPES;
+    let list = listAll();
 
     if (activeStage) {
       const s = STAGES.find((item) => item.key === activeStage);
@@ -148,6 +148,7 @@ Page({
       minMonths: r.minMonths,
       maxMonths: r.maxMonths,
       tags: r.tags || [],
+      noodleType: r.noodleType || '',
       isFav: favSet.has(r.id)
     }));
     this.setData({ list, favCount: favSet.size });

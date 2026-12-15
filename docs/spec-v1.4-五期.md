@@ -96,6 +96,8 @@
 - 三态：无宝宝 / <6 月龄 / 筛选无结果；<6 月龄只做引导态，与 `canAddSolidFood` 同口径
 - 小麦提示为**信息标识**，不强制隐藏、不替家长做喂养决策
 
+**S2 骨架实现注记（2026-12-15）**：`pages/noodle/noodle.{js,json,wxml,wxss}` 已建，固定头部含搜索框、排序说明「按品类顺序排列 · 馒头优先」、FR-65 引导条、品类 chip、月龄 chip，`header-placeholder` 366rpx；品类 chip 由 `listNoodles()` 统计生成，空类目自动隐藏、顺序同 `NOODLE_TYPES`；搜索 300ms 防抖 + 字段投影（`hasWheat` / `noodleType` / `typeLabel` 已投影，含小麦标识与「只看无小麦」留 S4）；切 chip 取消未执行搜索并回顶，`onHide` 冲刷、`onUnload` 清定时器；三态为无宝宝 / <6 月龄（`canAddSolidFood` 同口径）/ 筛选无结果（一键清空）。`onShow` 只重跑 `apply()`，从食谱大全返回后筛选条件保持。
+
 ### 2.5 食谱列表纳入（FR-61 / D61）
 
 - `pages/recipe-list/recipe-list.js` 数据源改 `listAll()`，面食与现有 139 道**混排**，沿用现有顺序与阶段筛选，不单独置顶
@@ -128,7 +130,7 @@
 | --- | --- | --- |
 | S0 | 需求落入 `docs/` + 新建本 spec + 开 `feature/1.4.0`（基于已推送的 `feature/1.2.0`） | 已完成 2026-12-11 |
 | S1 | `data/noodles.js` 编撰（统一馒头优先）+ `data/noodle-legacy.js` 10 条白名单 + `NOODLE_TYPES`（馒头首位） | 已完成 2026-12-15：新建 28 道（馒头·花卷 9 / 包子 8 / 饼类 6 / 饺子·馄饨 2 / 面条·面片 1 / 其他面点 2），面点页数据合计 38 道；同日按家长已做清单收拢馒头批次 |
-| S2 | `services/recipes.js` 聚合层 + 7 处消费点 + 面点页骨架（含 FR-65 入口） | 待开发 |
+| S2 | `services/recipes.js` 聚合层 + 7 处消费点 + 面点页骨架（含 FR-65 入口） | 已完成 2026-12-15：聚合层 4 个出口（`listAll` 167 / `listNoodles` 38）、7 处消费点全接、`pages/noodle` 四件套骨架（chip / 搜索 / 三态 / FR-65 `navigateTo`），并在 `app.json` 的 `pages` 注册；tabBar 改造与百科迁移留 S3 |
 | S3 | tabBar 改造 + 图标 + 百科迁移 + 首页跳转修复 + 食谱列表纳入 + FR-65 联调 | 待开发 |
 | S4 | 过敏提示 + 分享 + 7 处回归 + 一致性用例 + 真机验收 + 本 spec 同步 | 待开发 |
 
