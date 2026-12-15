@@ -122,7 +122,7 @@
 
 | 阶段 | 内容 | 状态 |
 | --- | --- | --- |
-| S0 | 需求落入 `docs/` + 新建本 spec + 开 `feature/1.4.0`（基于已推送的 `feature/1.3.0`） | 已完成 2026-12-11 |
+| S0 | 需求落入 `docs/` + 新建本 spec + 开 `feature/1.4.0`（基于已推送的 `feature/1.2.0`） | 已完成 2026-12-11 |
 | S1 | `data/noodles.js` 编撰（统一馒头优先）+ `data/noodle-legacy.js` 10 条白名单 + `NOODLE_TYPES`（馒头首位） | 待开发 |
 | S2 | `services/recipes.js` 聚合层 + 7 处消费点 + 面点页骨架（含 FR-65 入口） | 待开发 |
 | S3 | tabBar 改造 + 图标 + 百科迁移 + 首页跳转修复 + 食谱列表纳入 + FR-65 联调 | 待开发 |
