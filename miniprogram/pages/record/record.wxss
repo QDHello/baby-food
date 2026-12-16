@@ -44,56 +44,59 @@
   gap: 4rpx;
   min-width: 0;
 }
+.baby-name-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
 .baby-name {
   font-size: 32rpx;
   font-weight: 600;
   color: #333;
   line-height: 1.3;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 名字旁双箭头：可切换宝宝的轻量提示，点击整条进入 baby-list */
+.baby-switch {
+  font-size: 26rpx;
+  color: #389e0d;
+  margin-left: 8rpx;
+  flex-shrink: 0;
 }
 /* 月龄 + 今日计数：小字第二行 */
 .baby-age {
   font-size: 22rpx;
   color: #389e0d;
   line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .no-baby {
   color: #999;
   font-size: 28rpx;
 }
-/* 切换按钮：白底描边胶囊 */
-.baby-switch {
-  font-size: 24rpx;
-  color: #389e0d;
-  border: 2rpx solid #b7eb8f;
-  background: #fff;
-  padding: 10rpx 28rpx;
-  border-radius: 32rpx;
-  flex-shrink: 0;
-}
-.baby-switch.press {
-  background: #F1F3EC;
-}
 
-/* 喂养统计入口：吸顶宝宝条下的随流引导条，与列表卡同族但用绿描边区分 */
-.stats-bar {
-  margin: 20rpx 24rpx 0;
-  height: 88rpx;
-  padding: 0 24rpx;
-  box-sizing: border-box;
+/* 吸顶条右侧：喂养统计入口（88rpx 高与头像齐平，不撑高头部） */
+.stats-entry {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 8rpx;
+  height: 88rpx;
+  padding: 0 16rpx;
+  box-sizing: border-box;
+  flex-shrink: 0;
   background: #fff;
   border: 2rpx solid #b7eb8f;
-  border-radius: 20rpx;
-  box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.06);
+  border-radius: 999rpx;
 }
-.stats-bar.press { background: #F1F3EC; }
-.stats-bar.stats-disabled { opacity: 0.4; }
-.stats-left { display: flex; align-items: center; gap: 12rpx; }
-.stats-icon { font-size: 36rpx; line-height: 1; }
-.stats-label { font-size: 28rpx; font-weight: 600; color: #389e0d; }
-.stats-link { font-size: 26rpx; font-weight: 600; color: #389e0d; }
+.stats-entry.press { background: #F1F3EC; }
+.stats-entry.stats-disabled { opacity: 0.4; }
+.stats-icon { font-size: 28rpx; line-height: 1; }
+.stats-label { font-size: 24rpx; font-weight: 600; color: #389e0d; }
 
 .date-group {
   margin: 0 24rpx 24rpx;

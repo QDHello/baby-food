@@ -1,29 +1,27 @@
 <view class="page">
 
-  <!-- 宝宝切换 -->
+  <!-- 宝宝切换：整条进 baby-list；名字旁 ⇄ 提示可切换，右侧为喂养统计入口 -->
   <view class="baby-bar" bindtap="goBaby">
     <view class="baby-left" wx:if="{{baby}}">
       <view class="baby-avatar">{{baby.emoji || '👶'}}</view>
       <view class="baby-meta">
-        <text class="baby-name">{{baby.name}}</text>
+        <view class="baby-name-row">
+          <text class="baby-name">{{baby.name}}</text>
+          <text class="baby-switch">⇄</text>
+        </view>
         <text class="baby-age">{{ageText}} · 今日 {{todayCount}} 笔</text>
       </view>
     </view>
     <view wx:else class="no-baby">添加宝宝后开始记录 ›</view>
-    <text class="baby-switch" hover-class="press">切换</text>
-  </view>
-
-  <!-- 喂养统计入口：随流引导条，位于吸顶宝宝条与记录列表之间 -->
-  <view class="stats-bar {{baby ? '' : 'stats-disabled'}}"
-        bindtap="goStats"
-        hover-class="press"
-        aria-role="button"
-        aria-label="查看喂养统计">
-    <view class="stats-left">
+    <!-- catchtap 阻断冒泡到 .baby-bar 的 goBaby -->
+    <view class="stats-entry {{baby ? '' : 'stats-disabled'}}"
+          catchtap="goStats"
+          hover-class="press"
+          aria-role="button"
+          aria-label="查看喂养统计">
       <text class="stats-icon">📊</text>
-      <text class="stats-label">喂养统计</text>
+      <text class="stats-label">统计</text>
     </view>
-    <text class="stats-link">查看 ›</text>
   </view>
 
   <!-- 记录列表 -->
