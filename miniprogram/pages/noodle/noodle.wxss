@@ -184,21 +184,6 @@
 .row-tags {
   margin-top: 12rpx;
 }
-/* 双标签语义分流：琥珀=月龄 / 中性=品类（本页覆盖 app.wxss 同名类） */
-.tag {
-  display: inline-block;
-  background: #FFF3DE;
-  color: #965F00;
-  font-size: 22rpx;
-  font-weight: 500;
-  padding: 4rpx 16rpx;
-  border-radius: 12rpx;
-  margin-right: 12rpx;
-}
-.tag-green {
-  background: #F1F3EC;
-  color: #5B625B;
-}
 .row-arrow {
   width: 16rpx;
   height: 16rpx;
