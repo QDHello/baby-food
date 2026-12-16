@@ -13,6 +13,19 @@
     <text class="baby-switch" hover-class="press">切换</text>
   </view>
 
+  <!-- 喂养统计入口：随流引导条，位于吸顶宝宝条与记录列表之间 -->
+  <view class="stats-bar {{baby ? '' : 'stats-disabled'}}"
+        bindtap="goStats"
+        hover-class="press"
+        aria-role="button"
+        aria-label="查看喂养统计">
+    <view class="stats-left">
+      <text class="stats-icon">📊</text>
+      <text class="stats-label">喂养统计</text>
+    </view>
+    <text class="stats-link">查看 ›</text>
+  </view>
+
   <!-- 记录列表 -->
   <block wx:if="{{baby && groupedLogs.length}}">
     <view class="date-group" wx:for="{{groupedLogs}}" wx:key="date" wx:for-item="group" wx:for-index="gi">

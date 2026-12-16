@@ -243,6 +243,15 @@ Page({
   goBaby() {
     wx.navigateTo({ url: '/pages/baby-list/baby-list' });
   },
+  // 喂养统计入口：与 mine.js goStats 同守卫口径
+  goStats() {
+    const baby = getApp().globalData.currentBaby;
+    if (!baby) {
+      wx.showToast({ title: '请先创建宝宝档案，再查看统计', icon: 'none' });
+      return;
+    }
+    wx.navigateTo({ url: '/pages/stats/stats' });
+  },
   removeLog(e) {
     const id = e.currentTarget.dataset.id;
     wx.showModal({
