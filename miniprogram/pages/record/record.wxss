@@ -11,7 +11,7 @@
   left: 0;
   right: 0;
   z-index: 10;
-  background: #e8f5e9;
+  background: #F1F3EC;
   padding: 24rpx 32rpx;
   display: flex;
   align-items: center;
@@ -36,7 +36,7 @@
   justify-content: center;
   font-size: 48rpx;
   flex-shrink: 0;
-  box-shadow: 0 4rpx 12rpx rgba(82, 196, 26, 0.12);
+  box-shadow: 0 4rpx 12rpx rgba(34,40,35,0.05);
 }
 .baby-meta {
   display: flex;
@@ -53,22 +53,25 @@
 /* 月龄 + 今日计数：小字第二行 */
 .baby-age {
   font-size: 22rpx;
-  color: #389e0d;
+  color: #2E7D0C;
   line-height: 1.4;
 }
 .no-baby {
-  color: #999;
+  color: #5B625B;
   font-size: 28rpx;
 }
 /* 切换按钮：白底描边胶囊 */
 .baby-switch {
   font-size: 24rpx;
-  color: #389e0d;
-  border: 2rpx solid #b7eb8f;
+  color: #2E7D0C;
+  border: 2rpx solid #2E7D0C;
   background: #fff;
   padding: 10rpx 28rpx;
   border-radius: 32rpx;
   flex-shrink: 0;
+}
+.baby-switch.press {
+  background: #F1F3EC;
 }
 
 .date-group {
@@ -76,7 +79,7 @@
 }
 .date-title {
   font-size: 26rpx;
-  color: #999;
+  color: #5B625B;
   margin: 16rpx 8rpx;
 }
 .swipe-item {
@@ -86,7 +89,7 @@
   margin-bottom: 16rpx;
   /* 红底只放在 .swipe-del 上；容器铺红会在四角透出（真机圆角抗锯齿对不齐） */
   background: transparent;
-  box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.06);
+  box-shadow: 0 4rpx 20rpx rgba(34,40,35,0.05);
 }
 .swipe-content {
   position: relative;
@@ -112,7 +115,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e53935;
+  background: #CF1322;
   color: #fff;
   font-size: 26rpx;
   /* 自带右侧圆角：不依赖容器 overflow:hidden（真机裁剪不可靠） */
@@ -156,7 +159,7 @@
 }
 .log-note {
   font-size: 24rpx;
-  color: #999;
+  color: #5B625B;
   margin-top: 4rpx;
   /* 最多两行，超出省略 */
   display: -webkit-box;
@@ -174,23 +177,23 @@
   margin-top: 4rpx;
 }
 .reaction-none {
-  background: #e8f5e9;
-  color: #43a047;
+  background: #F1F3EC;
+  color: #2E7D0C;
 }
 .reaction-allergy {
-  background: #ffebee;
-  color: #e53935;
+  background: #FFF1F0;
+  color: #CF1322;
 }
 .reaction-discomfort {
-  background: #FFF6E3;
-  color: #FFA726;
+  background: #FFF3DE;
+  color: #965F00;
 }
 
 .load-more {
   padding: 8rpx 0 24rpx;
   text-align: center;
   font-size: 24rpx;
-  color: #b0a19a;
+  color: #5B625B;
 }
 
 .fab {
@@ -201,11 +204,11 @@
   width: 110rpx;
   height: 110rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #95DE64, #52C41A);
-  color: #fff;
+  background: #2E7D0C;
+  color: #FFFFFF;
   font-size: 60rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8rpx 24rpx rgba(82, 196, 26, 0.4);
+  box-shadow: 0 8rpx 24rpx rgba(34,40,35,0.12);
 }

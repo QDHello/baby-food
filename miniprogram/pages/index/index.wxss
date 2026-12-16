@@ -7,8 +7,8 @@
   margin: 24rpx;
   padding: 32rpx;
   border-radius: 28rpx;
-  background: linear-gradient(135deg, #95DE64, #52C41A);
-  color: #fff;
+  background: #2E7D0C;
+  color: #FFFFFF;
 }
 .hero-top {
   display: flex;
@@ -58,7 +58,7 @@
   flex: 1;
   text-align: center;
   background: #fff;
-  color: #389e0d;
+  color: #2E7D0C;
   border-radius: 40rpx;
   line-height: 72rpx;
   font-size: 28rpx;
@@ -67,7 +67,8 @@
 }
 .action-btn.ghost {
   background: rgba(255, 255, 255, 0.2);
-  color: #fff;
+  color: #FFFFFF;
+  font-weight: 600;
   margin-right: 0;
 }
 .empty-hero {
@@ -91,11 +92,11 @@
 }
 .section-title {
   font-size: 32rpx;
-  font-weight: 700;
+  font-weight: 600;
 }
 .more {
   font-size: 26rpx;
-  color: #999;
+  color: #5B625B;
 }
 
 /* 食谱网格 */
@@ -107,11 +108,11 @@
 .recipe-card {
   width: 48.5%;
   background: #fff;
-  border-radius: 24rpx;
-  padding: 28rpx;
+  border-radius: 28rpx;
+  padding: 24rpx;
   box-sizing: border-box;
   margin-bottom: 20rpx;
-  box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.06);
+  box-shadow: 0 4rpx 16rpx rgba(34,40,35,0.05);
 }
 .recipe-emoji {
   font-size: 64rpx;
@@ -137,7 +138,7 @@
 }
 .recipe-desc {
   font-size: 24rpx;
-  color: #999;
+  color: #5B625B;
   margin-top: 6rpx;
   white-space: nowrap;
   overflow: hidden;
@@ -171,7 +172,7 @@
 }
 .row-desc {
   font-size: 24rpx;
-  color: #999;
+  color: #5B625B;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -190,7 +191,7 @@
 }
 .ov-date {
   font-size: 24rpx;
-  color: #999;
+  color: #5B625B;
   margin-left: 12rpx;
 }
 .overview-list {
@@ -220,8 +221,8 @@
 }
 .ov-meal {
   font-size: 22rpx;
-  color: #389e0d;
-  background: #E4F3D7;
+  color: #2E7D0C;
+  background: #F1F3EC;
   border-radius: 8rpx;
   padding: 4rpx 12rpx;
   margin-right: 12rpx;
@@ -245,15 +246,15 @@
 }
 .ov-empty-text {
   font-size: 26rpx;
-  color: #999;
+  color: #5B625B;
 }
 .ov-empty-btn {
   display: inline-block;
   margin-top: 24rpx;
   padding: 0 48rpx;
   line-height: 68rpx;
-  background: linear-gradient(135deg, #95DE64, #52C41A);
-  color: #fff;
+  background: #2E7D0C;
+  color: #FFFFFF;
   border-radius: 36rpx;
   font-size: 28rpx;
   font-weight: 600;
@@ -262,7 +263,7 @@
 /* 推荐辅食 */
 .shuffle {
   font-size: 26rpx;
-  color: #389e0d;
+  color: #2E7D0C;
 }
 /* 小月龄空态引导卡：替代干巴巴的灰色 empty 行 */
 .under6-empty {
@@ -270,7 +271,7 @@
   border-radius: 24rpx;
   padding: 48rpx 32rpx 56rpx;
   text-align: center;
-  box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.06);
+  box-shadow: 0 4rpx 16rpx rgba(34,40,35,0.05);
 }
 .under6-empty-icon {
   font-size: 88rpx;
@@ -285,7 +286,7 @@
 }
 .under6-empty-desc {
   font-size: 24rpx;
-  color: #999;
+  color: #5B625B;
   line-height: 1.6;
 }
 /* 推荐列表底部"查看全部"出口 */
@@ -293,7 +294,7 @@
   text-align: center;
   padding: 20rpx 0;
   font-size: 26rpx;
-  color: #389e0d;
+  color: #2E7D0C;
 }
 .card-cover {
   width: 100%;
@@ -310,13 +311,13 @@
   padding: 6rpx 20rpx;
   border-radius: 24rpx;
   background: #F0F6E8;
-  color: #999;
+  color: #5B625B;
 }
 .reaction.reaction-allergy {
-  background: #ffebee;
-  color: #e53935;
+  background: #FFF1F0;
+  color: #CF1322;
 }
 .reaction.reaction-discomfort {
-  background: #FFF6E3;
-  color: #FFA726;
+  background: #FFF3DE;
+  color: #965F00;
 }

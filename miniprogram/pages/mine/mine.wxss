@@ -1,11 +1,11 @@
 .user-card {
   margin: 24rpx;
   padding: 48rpx 32rpx;
-  background: linear-gradient(135deg, #95DE64, #52C41A);
+  background: #2E7D0C;
   border-radius: 28rpx;
   display: flex;
   align-items: center;
-  color: #fff;
+  color: #FFFFFF;
 }
 .avatar {
   width: 110rpx;
@@ -41,7 +41,7 @@
   display: flex;
   align-items: center;
   padding: 32rpx;
-  border-bottom: 2rpx solid #F0F6E8;
+  border-bottom: 2rpx solid #EFF1EB;
 }
 .menu-item:last-child {
   border-bottom: none;
@@ -56,7 +56,7 @@
 }
 .menu-count {
   font-size: 24rpx;
-  color: #999;
+  color: #5B625B;
   margin-right: 12rpx;
 }
 /* 未设宝宝档案时收藏入口置灰 */
@@ -66,7 +66,7 @@
   opacity: 0.4;
 }
 .menu-arrow {
-  color: #ccc;
+  color: #788177;
   font-size: 36rpx;
 }
 /* 意见反馈：button 本体做菜单行。
