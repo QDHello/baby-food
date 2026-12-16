@@ -101,7 +101,7 @@
 
 **月龄 chip 移除（2026-12-15）**：面点页取消月龄 tab 筛选项，移除 `STAGES` 引入、`stages` / `activeStage` / `stageScrollInto` 数据项、`onStage` 事件与 `apply()` 中按 `minMonths` 的阶段过滤，删除第二行 chip 与 `.chip-stage` 样式；排序说明独立行亦已移除、并入列表结尾，固定头部收至 284rpx，`header-placeholder` 284rpx；空态文案改「换个品类或关键词看看」，`clearFilter()` 只重置品类与关键词。食谱列表页自身的阶段筛选、`<6` 月龄引导态与卡片月龄标签均不变。
 
-**视觉优化（2026-12-15）**：奶油纸感 × 克制的波普糖点——暖白 `#F7F8F4` 纸面 + 中性 hairline，主绿收敛到深绿实底 `#2E7D0C` 与激活 chip/跨页链；5 张浮卡合为 1 个白容器 + 2rpx 分隔线 + `hover-class`；emoji 按 `noodleType` 轮转 6 色糖霜底；双标签语义分流（琥珀=月龄 / 中性=品类）；激活 chip 加下划线满足非颜色区分；固定头部 284rpx。仅 `noodle.wxml` / `noodle.wxss` 与本 spec / PRD 的口径回写改动，JS / 全局样式 / 图片资源零改动。该范式于全局令牌层回填，品牌绿 #52C41A / #95DE64 降级为图标资产色，仅存于 tabBar selectedColor 与 8 张 *-active.png。
+**视觉优化（2026-12-15）**：奶油纸感 × 克制的波普糖点——暖白 `#F7F8F4` 纸面 + 中性 hairline，主绿收敛到深绿实底 `#2E7D0C` 与激活 chip/跨页链；5 张浮卡合为 1 个白容器 + 2rpx 分隔线 + `hover-class`；emoji 按 `noodleType` 轮转 6 色糖霜底；双标签语义分流（琥珀=月龄 / 中性=品类）；激活 chip 加下划线满足非颜色区分；固定头部 284rpx。仅 `noodle.wxml` / `noodle.wxss` 与本 spec / PRD 的口径回写改动，JS / 全局样式 / 图片资源零改动。后续全局 UI 优化仅保留结构层（圆角/间距规范化、列表容器化、按压反馈、激活态非颜色区分），品牌绿 #52C41A / #95DE64 及原有配色体系保持不变。
 
 ### 2.5 食谱列表纳入（FR-61 / D61）
 

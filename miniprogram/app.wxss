@@ -1,7 +1,7 @@
 /* 全局样式 */
 page {
-  background: #F7F8F4;
-  color: #5B625B;
+  background: #F5F5F5;
+  color: #333333;
   font-size: 28rpx;
   line-height: 1.6;
   font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
@@ -10,18 +10,18 @@ page {
 
 /* 通用卡片 */
 .card {
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: 28rpx;
   padding: 24rpx;
   margin: 24rpx;
-  box-shadow: 0 4rpx 16rpx rgba(34,40,35,0.05);
+  box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.06);
   box-sizing: border-box;
 }
 
 /* 主按钮 */
 .btn-primary {
-  background: #2E7D0C;
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #95DE64, #52C41A);
+  color: #ffffff;
   border-radius: 999rpx;
   font-size: 30rpx;
   font-weight: 600;
@@ -35,9 +35,9 @@ page {
 
 /* 次按钮 */
 .btn-ghost {
-  background: #FFFFFF;
-  color: #2E7D0C;
-  border: 2rpx solid #2E7D0C;
+  background: #ffffff;
+  color: #52C41A;
+  border: 2rpx solid #95DE64;
   border-radius: 999rpx;
   font-size: 28rpx;
   line-height: 84rpx;
@@ -50,8 +50,8 @@ page {
 /* 标签 */
 .tag {
   display: inline-block;
-  background: #FFF3DE;
-  color: #965F00;
+  background: #E4F3D7;
+  color: #52C41A;
   font-size: 22rpx;
   font-weight: 500;
   padding: 4rpx 16rpx;
@@ -59,25 +59,24 @@ page {
   margin-right: 12rpx;
 }
 .tag-green {
-  background: #F1F3EC;
-  color: #5B625B;
+  background: #e8f5e9;
+  color: #43a047;
 }
 .tag-red {
-  background: #FFF1F0;
-  color: #CF1322;
+  background: #ffebee;
+  color: #e53935;
 }
 
 /* 通用标题 */
 .section-title {
   font-size: 32rpx;
   font-weight: 600;
-  color: #222823;
   margin: 8rpx 0 20rpx;
 }
 
 /* 空状态 */
 .empty {
-  color: #5B625B;
+  color: #999999;
   font-size: 26rpx;
   text-align: center;
   padding: 120rpx 0;

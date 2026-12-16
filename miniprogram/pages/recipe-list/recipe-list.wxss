@@ -11,7 +11,7 @@
   z-index: 10;
   background: #fff;
   padding-bottom: 12rpx;
-  box-shadow: 0 2rpx 0 #E8EBE3;
+  box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.08);
 }
 /* 占位：撑出与固定头部等高的空间（24 + 80 + 8 + 60 + 12） */
 .header-placeholder {
@@ -21,9 +21,9 @@
   margin: 24rpx 24rpx 0;
 }
 .search-input {
-  background: #F1F3EC;
-  border: 2rpx solid transparent;
-  border-radius: 999rpx;
+  background: #fff;
+  border: 2rpx solid #52C41A;
+  border-radius: 40rpx;
   height: 80rpx;
   padding: 0 40rpx;
   font-size: 28rpx;
@@ -40,19 +40,18 @@
 .chip {
   display: inline-block;
   padding: 12rpx 32rpx;
-  background: #F1F3EC;
-  color: #5B625B;
+  background: #F0F6E8;
+  color: #52C41A;
   border-radius: 32rpx;
   font-size: 26rpx;
   margin-right: 16rpx;
   border: 2rpx solid transparent;
 }
 .chip.active {
-  background: #2E7D0C;
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #95DE64, #52C41A);
+  color: #fff;
   font-weight: 700;
   text-decoration: underline;
-  border-color: #2E7D0C;
 }
 
 .recipe-list {
@@ -60,7 +59,7 @@
   background: #FFFFFF;
   border-radius: 28rpx;
   overflow: hidden;
-  box-shadow: 0 4rpx 16rpx rgba(34,40,35,0.05);
+  box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.06);
 }
 .recipe-row {
   display: flex;
@@ -82,7 +81,7 @@
   font-size: 64rpx;
   width: 100rpx;
   height: 100rpx;
-  background: #FFF0D6;
+  background: #E4F3D7;
   border-radius: 20rpx;
   display: flex;
   align-items: center;
@@ -93,7 +92,7 @@
   width: 100rpx;
   height: 100rpx;
   border-radius: 20rpx;
-  background: #FFF0D6;
+  background: #E4F3D7;
   flex-shrink: 0;
 }
 .row-info {
@@ -107,20 +106,20 @@
 }
 /* 已收藏红心角标（FR-22）：紧跟标题行内右侧，不占额外空间 */
 .fav-badge {
-  color: #D9532F;
+  color: #e53935;
   font-size: 26rpx;
   margin-left: 8rpx;
 }
 .recipe-desc {
   font-size: 24rpx;
-  color: #5B625B;
+  color: #999;
   margin-top: 4rpx;
 }
 .row-tags {
   margin-top: 10rpx;
 }
 .row-arrow {
-  color: #788177;
+  color: #ccc;
   font-size: 40rpx;
   margin-left: 12rpx;
 }
@@ -128,5 +127,5 @@
   text-align: center;
   padding: 24rpx 0 40rpx;
   font-size: 24rpx;
-  color: #5B625B;
+  color: #bbb;
 }
