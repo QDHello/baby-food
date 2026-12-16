@@ -51,7 +51,6 @@
   background: linear-gradient(135deg, #95DE64, #52C41A);
   color: #fff;
   font-weight: 700;
-  text-decoration: underline;
 }
 
 .recipe-list {

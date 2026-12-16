@@ -91,7 +91,6 @@
   background: #2E7D0C;
   color: #FFFFFF;
   font-weight: 700;
-  text-decoration: underline;
   border: 2rpx solid #2E7D0C;
   box-shadow: 0 4rpx 12rpx rgba(34,40,35,0.05);
 }
