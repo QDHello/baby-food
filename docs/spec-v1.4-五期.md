@@ -137,8 +137,8 @@
 
 **实现**：
 
-- `pages/record/record.wxml`：`.baby-meta` 内用 `.baby-name-row` 包住 `.baby-name` 与 `.baby-switch`（`⇄`）；`.baby-bar` 右侧放 `.stats-entry`（`class="stats-entry {{baby ? '' : 'stats-disabled'}}"`，左 `📊`、右「统计」），`catchtap="goStats"` 阻断冒泡到整条 `.baby-bar` 的 `bindtap="goBaby"`，带 `hover-class="press"` / `aria-role="button"` / `aria-label="查看喂养统计"`；删除 `.stats-bar` 引导条整块；不加 `wx:if` / `data-*` / 事件节流 / `tabindex`
-- `pages/record/record.wxss`：`.baby-switch` 由白底描边胶囊（24rpx 字 / padding 10rpx 28rpx）改为名字旁 26rpx `#389e0d` 字形 + `margin-left:8rpx`，删除 `.baby-switch.press`；新增 `.baby-name-row`（flex + `min-width:0`），`.baby-name` / `.baby-age` 补 `overflow:hidden` + `text-overflow:ellipsis` + `white-space:nowrap` 兜底长文本；`.stats-entry` 为 88rpx 高（与 88rpx 头像齐平，不撑高吸顶条）、`padding:0 16rpx`、白底 + 2rpx `#b7eb8f` 描边 + 999rpx 圆角，`.stats-entry.press`（`#F1F3EC`）、`.stats-entry.stats-disabled`（`opacity:0.4`）、`.stats-icon` 28rpx / `.stats-label` 24rpx；删除原 `.stats-bar` 系列 7 个选择器；色值全部为页面内既有值，**零新增 HEX**；`.page` 的 `padding-top:136rpx` / `padding-bottom:160rpx`、`.baby-bar`（含 `z-index:10` / `padding:24rpx 32rpx`）、`.fab`（含 `z-index:99`）、`.swipe-*` 手势规则均不动
+- `pages/record/record.wxml`：`.baby-meta` 内用 `.baby-name-row` 包住 `.baby-name` 与 `.baby-switch`（`⇄`）；`.baby-bar` 右侧放 `.stats-entry`（`class="stats-entry {{baby ? '' : 'stats-disabled'}}"`，左纯 CSS 三柱 `.stats-bars`（`aria-hidden="true"`）、右「统计」），`catchtap="goStats"` 阻断冒泡到整条 `.baby-bar` 的 `bindtap="goBaby"`，带 `hover-class="press"` / `aria-role="button"` / `aria-label="查看喂养统计"`；删除 `.stats-bar` 引导条整块；不加 `wx:if` / `data-*` / 事件节流 / `tabindex`
+- `pages/record/record.wxss`：`.baby-switch` 由白底描边胶囊（24rpx 字 / padding 10rpx 28rpx）改为名字旁 26rpx `#389e0d` 字形 + `margin-left:8rpx`，删除 `.baby-switch.press`；新增 `.baby-name-row`（flex + `min-width:0`），`.baby-name` / `.baby-age` 补 `overflow:hidden` + `text-overflow:ellipsis` + `white-space:nowrap` 兜底长文本；`.stats-entry` 改「同构小卡」：88rpx 高（与 88rpx 头像齐平，不撑高吸顶条）、`padding:0 20rpx`、`gap:12rpx`、`box-sizing:border-box` / `flex-shrink:0`、白底 `#fff` + `border:none` + 20rpx 圆角 + `0 4rpx 12rpx rgba(82,196,26,0.12)` 绿调阴影（同 `.baby-avatar`）；`.stats-entry.press { opacity:0.85; transform:scale(0.97) }`（非颜色区分，**必须定义在 `.stats-entry.stats-disabled` 之前**，两者同为 (0,2,0)、顺序决定降权态按压不变亮）；`.stats-entry.stats-disabled { opacity:0.4 }`；`.stats-entry.stats-disabled.press { opacity:0.28 }`（置于 `.stats-disabled` 之后，降权态按压「继续变淡 + scale(0.97)」的即时反馈，不翻转顺序、不提权 `.press`）；彩色 emoji 换纯 CSS 单色三柱：`.stats-bars`（flex + `align-items:flex-end` + `gap:4rpx` + `height:24rpx` + `flex-shrink:0`）、`.stats-bar`（`width:4rpx` / `background:#52C41A` / `flex-shrink:0`），柱高用 `.b1` 8rpx / `.b2` 16rpx / `.b3` 24rpx 显式类、**不用 `:nth-child`**（WXSS 真机兼容坑）；`.stats-label` 26rpx / 600 / `#389e0d` / `white-space:nowrap`；**禁补 `transition`**（70ms `hover-stay-time` 会被过渡吃掉）；删除 `.stats-icon` 整条规则、删除原 `.stats-bar` 系列 7 个选择器，本按钮不再用 `#b7eb8f` / `#F1F3EC` / 999rpx / `2rpx solid` 描边；色值全部为页面内既有值，**零新增 HEX、反而删掉 `#b7eb8f` / `#F1F3EC` 两色**；`.page` 的 `padding-top:136rpx` / `padding-bottom:160rpx`、`.baby-bar`（含 `z-index:10` / `padding:24rpx 32rpx`）、`.fab`（含 `z-index:99`）、`.swipe-*` 手势规则均不动
 - `pages/record/record.js`：`goStats()` 沿用上一版实现不变（读 `getApp().globalData.currentBaby`，无宝宝时 `wx.showToast({ title: '请先创建宝宝档案，再查看统计', icon: 'none' })` 并 return，有宝宝时 `wx.navigateTo({ url: '/pages/stats/stats' })`；文案 / 参数与 `pages/mine/mine.js` 的 `goStats()` 完全一致）
 - 零改动：`pages/mine/*`、`pages/stats/*`、`app.json`、`app.wxss`、`data/mock.js`、其余页面、图片资源、云函数
 - 对比度沿用五期 PRD 9.1 已知项口径（`#389e0d` 白底 3.46:1 保留不改）
@@ -146,7 +146,7 @@
 **验收标准（12 条回归清单）**：
 
 - [ ] 1 有记录点右侧统计入口 → 统计 ready → 返回记录页滚动位置不跳顶部、头部仍在原位（待真机）
-- [ ] 2 未设宝宝点统计入口 → `opacity 0.4` 仍可点 → toast「请先创建宝宝档案，再查看统计」且不进页面、与「我的」页一致（守卫代码静态可验，toast 待真机）
+- [ ] 2 未设宝宝点统计入口 → `opacity 0.4` 仍可点 → toast「请先创建宝宝档案，再查看统计」且不进页面、与「我的」页一致（守卫代码静态可验，toast 待真机）；降权态按压有即时反馈（scale(0.97) + opacity 0.4→0.28），按了不像死掉
 - [ ] 3 有宝宝无记录 → 入口不降权 → stats empty 态 →「去打卡」`switchTab` 首页（待真机）
 - [ ] 4 本月无记录但全部有记录 → 切「全部」得 ready（待真机）
 - [ ] 5 左滑任意记录行 → 露 140rpx 删除块 → 点删除正常（待真机；`.swipe-*` 规则静态未改）
@@ -156,7 +156,7 @@
 - [ ] 9 切换宝宝（含有记录 / 无记录）→ 入口完整不降权（`stats-disabled` 仅绑定 `baby`，静态可验；交互待真机）
 - [ ] 10 统计页本月 / 全部切换 → 返回 → 再进入，range 默认 month（待真机；统计页零改动）
 - [ ] 11 点统计入口后立即点 `⇄` / `fab` → 各走各目标、无冒泡串扰（待真机；`catchtap` 与兄弟节点静态可验）
-- [ ] 12 320px 窄屏与宽屏 → 名字 / `⇄` / 月龄计数不重叠不截断（ellipsis 兜底）、右侧 88rpx 热区不变、统计胶囊不换行（待真机；`flex-shrink:0` / `min-width:0` / `height:88rpx` 静态可验）
+- [ ] 12 320px 窄屏与宽屏 → 名字 / `⇄` / 月龄计数不重叠不截断（ellipsis 兜底）、右侧 88rpx 热区不变、统计小卡（三柱 +「统计」）不换行不截断、三柱在 320px 下可见；柱高用 `.b1/.b2/.b3` 显式类、无 `:nth-child`（静态可验）（待真机；`flex-shrink:0` / `min-width:0` / `height:88rpx` 静态可验）
 
 ---
 
@@ -169,7 +169,7 @@
 | S2 | `services/recipes.js` 聚合层 + 7 处消费点 + 面点页骨架（含 FR-65 入口） | 已完成 2026-12-15：聚合层 4 个出口（`listAll` 167 / `listNoodles` 38）、7 处消费点全接、`pages/noodle` 四件套骨架（chip / 搜索 / 三态 / FR-65 `navigateTo`），并在 `app.json` 的 `pages` 注册；tabBar 改造与百科迁移留 S3 |
 | S3 | tabBar 改造 + 图标 + 百科迁移 + 首页跳转修复 + 食谱列表纳入 + FR-65 联调 | 已完成 2026-12-15：`tabBar[1]` 改「面点」并新增 `noodle.png` / `noodle-active.png`（243×243 RGBA，纯色剪影 + 负形褶皱，配色对齐现有）；首页 `goWiki` 改 `navigateTo`，百科分享 path / 标题 / 「我的」页均不动；食谱列表 `listAll()` 混排与 FR-65 `navigateTo` 静态联调 0 错误 |
 | S4 | 过敏提示 + 分享 + 7 处回归 + 一致性用例 + 真机验收 + 本 spec 同步 | 待开发 |
-| S5 | 记录页头部统计入口（吸顶条内 `⇄` + 右侧 📊）+ 4 份文档回写 + 回归验收 | 待开发 |
+| S5 | 记录页头部统计入口（吸顶条内 `⇄` + 右侧统计小卡入口（纯 CSS 三柱））+ 4 份文档回写 + 回归验收 | 待开发 |
 
 ---
 

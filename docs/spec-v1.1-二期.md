@@ -78,7 +78,7 @@
 - 状态机：noBaby（去创建）/ empty（范围内无记录，「去打卡」回首页）/ ready；`pages/mine/` 新增「喂养统计」入口（📊），未设宝宝时 toast 引导
 - 每次切换范围或 onShow 均从 storage 现算，无缓存一致性风险
 
-> **2026-12-16 记录页统计入口补充（v1.4 边界例外；同日调整为吸顶条内方案）**：`pages/record/` 在吸顶 `.baby-bar` 内把原右侧「切换」胶囊改为名字旁 `⇄` 双箭头，右侧改放「📊 统计」入口（`.stats-entry`，`catchtap="goStats"` 阻断 `goBaby` 冒泡），删除此前落地的吸顶条下方随流引导条；`record.js` 的 `goStats()` 不变，未设宝宝时 toast「请先创建宝宝档案，再查看统计」并 return，有宝宝则 `wx.navigateTo({ url: '/pages/stats/stats' })`，与 `pages/mine/mine.js` 的 `goStats()` 文案与参数完全一致；统计页、`utils/stats.js`、`mine.*` 零改动，仅结构层调整、零新增 HEX、吸顶条 136rpx 高度与 `.page` 占位不变。详见 `spec-v1.4-五期.md` §2.9。
+> **2026-12-16 记录页统计入口补充（v1.4 边界例外；同日调整为吸顶条内方案）**：`pages/record/` 在吸顶 `.baby-bar` 内把原右侧「切换」胶囊改为名字旁 `⇄` 双箭头，右侧改放「统计」小卡入口（纯 CSS 三柱 +「统计」）（`.stats-entry`，`catchtap="goStats"` 阻断 `goBaby` 冒泡），删除此前落地的吸顶条下方随流引导条；`record.js` 的 `goStats()` 不变，未设宝宝时 toast「请先创建宝宝档案，再查看统计」并 return，有宝宝则 `wx.navigateTo({ url: '/pages/stats/stats' })`，与 `pages/mine/mine.js` 的 `goStats()` 文案与参数完全一致；统计页、`utils/stats.js`、`mine.*` 零改动，仅结构层调整、零新增 HEX、吸顶条 136rpx 高度与 `.page` 占位不变。详见 `spec-v1.4-五期.md` §2.9。
 
 **验收标准**：
 
