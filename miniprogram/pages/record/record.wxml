@@ -21,6 +21,7 @@
           aria-label="查看喂养统计">
       <text class="stats-icon">📊</text>
       <text class="stats-label">统计</text>
+      <text class="stats-arrow">›</text>
     </view>
   </view>
 
