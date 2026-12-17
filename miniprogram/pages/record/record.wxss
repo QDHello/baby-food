@@ -80,28 +80,21 @@
   font-size: 28rpx;
 }
 
-/* 吸顶条右侧：喂养统计入口（88rpx 高与头像齐平，不撑高头部） */
+/* 吸顶条右侧：喂养统计入口（无底色轻量入口，88rpx 高与头像齐平，不撑高头部） */
 .stats-entry {
   display: flex;
   align-items: center;
-  gap: 12rpx;
+  justify-content: center;
+  gap: 6rpx;
   height: 88rpx;
-  padding: 0 20rpx;
+  min-width: 88rpx;
   box-sizing: border-box;
   flex-shrink: 0;
-  background: #fff;
-  border: none;
-  border-radius: 20rpx;
-  box-shadow: 0 4rpx 12rpx rgba(82, 196, 26, 0.12);
 }
 .stats-entry.press { opacity: 0.85; transform: scale(0.97); }
 .stats-entry.stats-disabled { opacity: 0.4; }
 .stats-entry.stats-disabled.press { opacity: 0.28; }
-.stats-bars { display: flex; align-items: flex-end; gap: 4rpx; height: 24rpx; flex-shrink: 0; }
-.stats-bar { width: 4rpx; background: #52C41A; flex-shrink: 0; }
-.stats-bar.b1 { height: 8rpx; }
-.stats-bar.b2 { height: 16rpx; }
-.stats-bar.b3 { height: 24rpx; }
+.stats-icon { font-size: 28rpx; line-height: 1; }
 .stats-label { font-size: 26rpx; font-weight: 600; color: #389e0d; white-space: nowrap; }
 
 .date-group {

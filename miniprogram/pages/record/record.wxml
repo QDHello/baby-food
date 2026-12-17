@@ -19,7 +19,7 @@
           hover-class="press"
           aria-role="button"
           aria-label="查看喂养统计">
-      <view class="stats-bars" aria-hidden="true"><view class="stats-bar b1"></view><view class="stats-bar b2"></view><view class="stats-bar b3"></view></view>
+      <text class="stats-icon">📊</text>
       <text class="stats-label">统计</text>
     </view>
   </view>
