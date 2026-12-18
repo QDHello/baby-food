@@ -1,11 +1,13 @@
 // 五期新建面食数据集（阶段 1 纯本地版）
-// 字段与 data/mock.js 的 RECIPES 同构，额外带 category:'noodle' 与 noodleType；无 cover 字段，统一 emoji 封面。
-// 编撰顺序与 NOODLE_TYPES 的 chip 顺序一致（统一馒头优先）：馒头·花卷 → 包子 → 饼类 → 饺子·馄饨 → 面条·面片 → 其他面点。
+// 字段与 data/mock.js 的 RECIPES 同构，NOODLE_RECIPES 额外带 category:'noodle' 与 noodleType；无 cover 字段，统一 emoji 封面。
+// 编撰顺序与 NOODLE_TYPES 的 chip 顺序一致（统一馒头优先）：馒头 → 包子 → 饼类 → 饺子·馄饨。
+// 2026-12-18 品类收敛：花卷归包子、大米发糕/玉米面小窝头归馒头；「面条·面片」不设 chip，降为 PLAIN_RECIPES 普通食谱。
+// 条目 id 保留编撰期命名不重命名（避免已有收藏/打卡失效），品类归属一律以 noodleType 为唯一判据。
 // minMonths / maxMonths 为产品建议值，沿用现有 RECIPES 与 STAGES 的口径，不是月龄医学结论；
 // 文案只写做法与口感，不写功效性、绝对化或医疗建议；需要引用权威喂养指南时另行核实并注明来源。
 module.exports = {
   NOODLE_RECIPES: [
-    // ── 馒头·花卷（9 道：7 道已做馒头按实际清单收拢 + 2 道花卷）──────
+    // ── 馒头（9 道：7 道已做馒头按实际清单收拢 + 大米发糕 + 玉米面小窝头）
     {
       id: 'n-mantou-01',
       title: '苹果山药馒头',
@@ -32,6 +34,7 @@ module.exports = {
       nutrition: '碳水、膳食纤维',
       tags: ['手指食物', '主食', '蒸制']
     },
+
     {
       id: 'n-mantou-02',
       title: '紫薯馒头',
@@ -57,6 +60,7 @@ module.exports = {
       nutrition: '碳水、膳食纤维',
       tags: ['手指食物', '主食', '蒸制']
     },
+
     {
       id: 'n-mantou-03',
       title: '南瓜馒头',
@@ -82,6 +86,7 @@ module.exports = {
       nutrition: '碳水、胡萝卜素',
       tags: ['手指食物', '主食', '蒸制']
     },
+
     {
       id: 'n-mantou-04',
       title: '白面馒头',
@@ -107,6 +112,7 @@ module.exports = {
       nutrition: '碳水',
       tags: ['手指食物', '主食', '蒸制']
     },
+
     {
       id: 'n-mantou-05',
       title: '山药馒头',
@@ -132,6 +138,7 @@ module.exports = {
       nutrition: '碳水、膳食纤维',
       tags: ['手指食物', '主食', '蒸制']
     },
+
     {
       id: 'n-mantou-06',
       title: '红薯馒头',
@@ -157,6 +164,7 @@ module.exports = {
       nutrition: '碳水、膳食纤维',
       tags: ['手指食物', '主食', '蒸制']
     },
+
     {
       id: 'n-mantou-07',
       title: '红糖馒头',
@@ -182,57 +190,60 @@ module.exports = {
       nutrition: '碳水',
       tags: ['主食', '蒸制', '1 岁+']
     },
+
     {
-      id: 'n-mantou-08',
-      title: '迷你葱香花卷',
-      emoji: '🌿',
+      id: 'n-other-01',
+      title: '大米发糕',
+      emoji: '🍚',
       category: 'noodle',
       noodleType: 'mantou',
-      minMonths: 12,
-      maxMonths: 24,
-      desc: '小巧花卷，层次松软',
+      minMonths: 10,
+      maxMonths: 12,
+      desc: '大米粉蒸出的松软发糕',
       difficulty: 'normal',
-      allergens: ['小麦'],
-      ingredients: ['面粉 100g', '温水 55ml', '葱花 少许', '植物油 少许', '酵母 1.5g'],
+      allergens: ['牛奶'],
+      ingredients: ['大米粉 60g', '配方奶 60ml', '酵母 1g'],
       steps: [
-        '酵母溶于温水，加面粉揉成光滑面团，发酵至两倍大',
-        '排气后擀成薄片，刷薄油撒少许葱花',
-        '卷起切小段，用筷子压出花纹',
-        '二次醒发 15 分钟，上锅蒸 12 分钟'
+        '酵母化入温配方奶，倒入大米粉搅成细糊',
+        '盖保鲜膜发酵至表面起泡',
+        '倒入小模具，上锅蒸 15 分钟',
+        '放温后脱模，切小块'
       ],
       tips: [
-        '葱花和油都只放少许，口味保持清淡',
-        '卷得松一点，蒸后层次更明显'
-      ],
-      nutrition: '碳水',
-      tags: ['手指食物', '主食', '蒸制']
-    },
-    {
-      id: 'n-mantou-09',
-      title: '芝麻酱小花卷',
-      emoji: '🥜',
-      category: 'noodle',
-      noodleType: 'mantou',
-      minMonths: 12,
-      maxMonths: 24,
-      desc: '无盐芝麻酱抹面，香气足',
-      difficulty: 'normal',
-      allergens: ['小麦', '芝麻'],
-      ingredients: ['面粉 100g', '温水 55ml', '无盐芝麻酱 10g', '酵母 1.5g'],
-      steps: [
-        '酵母溶于温水，加面粉揉匀，发酵至两倍大',
-        '排气后擀成薄片，薄薄抹一层无盐芝麻酱',
-        '卷起切小段，二次醒发 15 分钟',
-        '上锅蒸 12 分钟，焖 3 分钟出锅'
-      ],
-      tips: [
-        '第一次尝试芝麻酱先少量，确认不过敏再加',
-        '芝麻酱偏干可加几滴温水调开'
+        '米糊别太稠，蒸出来更松软',
+        '模具只需装七分满，留出膨胀空间'
       ],
       nutrition: '碳水、钙',
       tags: ['手指食物', '主食', '蒸制']
     },
-    // ── 包子（8 道）───────────────────────────────────────────────────
+
+    {
+      id: 'n-other-02',
+      title: '玉米面小窝头',
+      emoji: '🌽',
+      category: 'noodle',
+      noodleType: 'mantou',
+      minMonths: 12,
+      maxMonths: 24,
+      desc: '玉米面蒸成的小窝头',
+      difficulty: 'normal',
+      allergens: [],
+      ingredients: ['玉米面 50g', '小米粉 20g', '温水 50ml'],
+      steps: [
+        '两种粉混匀，分次加温水揉成柔软面团',
+        '分成小份，搓圆后底部按出小窝',
+        '上锅蒸 15 分钟',
+        '放温后掰成小块食用'
+      ],
+      tips: [
+        '玉米面颗粒较粗，可提前过筛',
+        '底部按窝更易蒸透'
+      ],
+      nutrition: '碳水、膳食纤维',
+      tags: ['手指食物', '主食', '蒸制']
+    },
+
+    // ── 包子（10 道：8 道包子 + 2 道花卷）────────────────────────────
     {
       id: 'n-baozi-01',
       title: '南瓜素包',
@@ -258,6 +269,7 @@ module.exports = {
       nutrition: '碳水、胡萝卜素',
       tags: ['主食', '蒸制', '发酵']
     },
+
     {
       id: 'n-baozi-02',
       title: '白菜猪肉小包',
@@ -283,6 +295,7 @@ module.exports = {
       nutrition: '碳水、蛋白质、铁',
       tags: ['主食', '蒸制', '发酵']
     },
+
     {
       id: 'n-baozi-03',
       title: '鸡肉香菇小包',
@@ -308,6 +321,7 @@ module.exports = {
       nutrition: '碳水、蛋白质',
       tags: ['主食', '蒸制', '发酵']
     },
+
     {
       id: 'n-baozi-04',
       title: '鸡蛋韭菜小包',
@@ -333,6 +347,7 @@ module.exports = {
       nutrition: '碳水、蛋白质',
       tags: ['主食', '蒸制', '发酵']
     },
+
     {
       id: 'n-baozi-05',
       title: '牛肉胡萝卜小包',
@@ -358,6 +373,7 @@ module.exports = {
       nutrition: '碳水、蛋白质、铁',
       tags: ['主食', '蒸制', '发酵']
     },
+
     {
       id: 'n-baozi-06',
       title: '豆沙包',
@@ -383,6 +399,7 @@ module.exports = {
       nutrition: '碳水、蛋白质、膳食纤维',
       tags: ['主食', '蒸制', '发酵']
     },
+
     {
       id: 'n-baozi-07',
       title: '奶黄小包',
@@ -408,6 +425,7 @@ module.exports = {
       nutrition: '碳水、蛋白质、钙',
       tags: ['主食', '蒸制', '发酵']
     },
+
     {
       id: 'n-baozi-08',
       title: '虾仁三鲜小包',
@@ -432,6 +450,58 @@ module.exports = {
       ],
       nutrition: '碳水、蛋白质',
       tags: ['主食', '蒸制', '发酵']
+    },
+
+    {
+      id: 'n-mantou-08',
+      title: '迷你葱香花卷',
+      emoji: '🌿',
+      category: 'noodle',
+      noodleType: 'baozi',
+      minMonths: 12,
+      maxMonths: 24,
+      desc: '小巧花卷，层次松软',
+      difficulty: 'normal',
+      allergens: ['小麦'],
+      ingredients: ['面粉 100g', '温水 55ml', '葱花 少许', '植物油 少许', '酵母 1.5g'],
+      steps: [
+        '酵母溶于温水，加面粉揉成光滑面团，发酵至两倍大',
+        '排气后擀成薄片，刷薄油撒少许葱花',
+        '卷起切小段，用筷子压出花纹',
+        '二次醒发 15 分钟，上锅蒸 12 分钟'
+      ],
+      tips: [
+        '葱花和油都只放少许，口味保持清淡',
+        '卷得松一点，蒸后层次更明显'
+      ],
+      nutrition: '碳水',
+      tags: ['手指食物', '主食', '蒸制']
+    },
+
+    {
+      id: 'n-mantou-09',
+      title: '芝麻酱小花卷',
+      emoji: '🥜',
+      category: 'noodle',
+      noodleType: 'baozi',
+      minMonths: 12,
+      maxMonths: 24,
+      desc: '无盐芝麻酱抹面，香气足',
+      difficulty: 'normal',
+      allergens: ['小麦', '芝麻'],
+      ingredients: ['面粉 100g', '温水 55ml', '无盐芝麻酱 10g', '酵母 1.5g'],
+      steps: [
+        '酵母溶于温水，加面粉揉匀，发酵至两倍大',
+        '排气后擀成薄片，薄薄抹一层无盐芝麻酱',
+        '卷起切小段，二次醒发 15 分钟',
+        '上锅蒸 12 分钟，焖 3 分钟出锅'
+      ],
+      tips: [
+        '第一次尝试芝麻酱先少量，确认不过敏再加',
+        '芝麻酱偏干可加几滴温水调开'
+      ],
+      nutrition: '碳水、钙',
+      tags: ['手指食物', '主食', '蒸制']
     },
 
     // ── 饼类（6 道，新建内容不受存量归拢范围影响）─────────────────────
@@ -460,6 +530,7 @@ module.exports = {
       nutrition: '碳水、膳食纤维',
       tags: ['手指食物', '主食', '煎制']
     },
+
     {
       id: 'n-bing-02',
       title: '香蕉燕麦小饼',
@@ -485,6 +556,7 @@ module.exports = {
       nutrition: '碳水、膳食纤维、钾',
       tags: ['手指食物', '早餐', '煎制']
     },
+
     {
       id: 'n-bing-03',
       title: '玉米面鸡蛋软饼',
@@ -510,6 +582,7 @@ module.exports = {
       nutrition: '碳水、蛋白质、钙',
       tags: ['手指食物', '早餐', '煎制']
     },
+
     {
       id: 'n-bing-04',
       title: '土豆泥小饼',
@@ -535,6 +608,7 @@ module.exports = {
       nutrition: '碳水、钾',
       tags: ['手指食物', '主食', '煎制']
     },
+
     {
       id: 'n-bing-05',
       title: '韭菜鸡蛋盒子',
@@ -560,6 +634,7 @@ module.exports = {
       nutrition: '碳水、蛋白质',
       tags: ['主食', '早餐', '煎制']
     },
+
     {
       id: 'n-bing-06',
       title: '葱油小酥饼',
@@ -612,6 +687,7 @@ module.exports = {
       nutrition: '碳水、蛋白质',
       tags: ['主食', '煮制']
     },
+
     {
       id: 'n-jiaozi-02',
       title: '虾仁小饺',
@@ -636,15 +712,16 @@ module.exports = {
       ],
       nutrition: '碳水、蛋白质',
       tags: ['主食', '煮制']
-    },
+    }
+  ],
 
-    // ── 面条·面片（1 道）─────────────────────────────────────────────
+  // 不属面点专题的普通食谱：字段与 RECIPES 同构，无 category / noodleType；由聚合层并入 listAll()。
+  PLAIN_RECIPES: [
+    // ── 普通食谱（1 道：原「面条·面片」品类降级，只进食谱大全，不进面点页）
     {
       id: 'n-noodle-01',
       title: '番茄鸡蛋碎面',
       emoji: '🍅',
-      category: 'noodle',
-      noodleType: 'noodle',
       minMonths: 8,
       maxMonths: 10,
       desc: '番茄汤底煮软的碎面',
@@ -663,58 +740,6 @@ module.exports = {
       ],
       nutrition: '碳水、蛋白质',
       tags: ['主食', '煮制']
-    },
-
-    // ── 其他面点（2 道，无小麦，供「只看无小麦」筛选使用）────────────
-    {
-      id: 'n-other-01',
-      title: '大米发糕',
-      emoji: '🍚',
-      category: 'noodle',
-      noodleType: 'other',
-      minMonths: 10,
-      maxMonths: 12,
-      desc: '大米粉蒸出的松软发糕',
-      difficulty: 'normal',
-      allergens: ['牛奶'],
-      ingredients: ['大米粉 60g', '配方奶 60ml', '酵母 1g'],
-      steps: [
-        '酵母化入温配方奶，倒入大米粉搅成细糊',
-        '盖保鲜膜发酵至表面起泡',
-        '倒入小模具，上锅蒸 15 分钟',
-        '放温后脱模，切小块'
-      ],
-      tips: [
-        '米糊别太稠，蒸出来更松软',
-        '模具只需装七分满，留出膨胀空间'
-      ],
-      nutrition: '碳水、钙',
-      tags: ['手指食物', '主食', '蒸制']
-    },
-    {
-      id: 'n-other-02',
-      title: '玉米面小窝头',
-      emoji: '🌽',
-      category: 'noodle',
-      noodleType: 'other',
-      minMonths: 12,
-      maxMonths: 24,
-      desc: '玉米面蒸成的小窝头',
-      difficulty: 'normal',
-      allergens: [],
-      ingredients: ['玉米面 50g', '小米粉 20g', '温水 50ml'],
-      steps: [
-        '两种粉混匀，分次加温水揉成柔软面团',
-        '分成小份，搓圆后底部按出小窝',
-        '上锅蒸 15 分钟',
-        '放温后掰成小块食用'
-      ],
-      tips: [
-        '玉米面颗粒较粗，可提前过筛',
-        '底部按窝更易蒸透'
-      ],
-      nutrition: '碳水、膳食纤维',
-      tags: ['手指食物', '主食', '蒸制']
     }
   ]
 };

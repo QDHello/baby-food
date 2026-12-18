@@ -138,13 +138,11 @@
   flex-shrink: 0;
   box-shadow: inset 0 -4rpx 0 rgba(34,40,35,0.04);
 }
-/* 6 色糖霜底：同明度低饱和，按 NOODLE_TYPES 的 key 轮转 */
+/* 4 色糖霜底：同明度低饱和，按 NOODLE_TYPES 的 key 轮转 */
 .emoji-mantou { background: #FFF0D6; }
 .emoji-baozi { background: #FFE9E2; }
 .emoji-bing { background: #E6F1FF; }
 .emoji-jiaozi { background: #E6F4E9; }
-.emoji-noodle { background: #F1EAFF; }
-.emoji-other { background: #F1F3EC; }
 .row-info {
   flex: 1;
   margin-left: 24rpx;

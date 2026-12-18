@@ -45,14 +45,14 @@ const DIFFICULTY = {
 };
 
 // 面食品类（五期）：chip 顺序固定，前三者为核心品类；内容编撰同序，统一馒头优先
-// 注意：key 'noodle' 是品类键，与条目上的 category:'noodle' 作用域不同，二者不冲突
+// 2026-12-18 收敛为 4 类：花卷归包子、大米发糕/玉米面小窝头归馒头、馒头 chip 文案抹平；
+// 「面条·面片」降为普通食谱、「其他面点」清空，二者不再设 chip。空类目由面点页自动隐藏。
+// 注意：品类 key 与条目上的 category:'noodle' 作用域不同，二者不冲突
 const NOODLE_TYPES = [
-  { key: 'mantou',  label: '馒头·花卷', core: true  },
+  { key: 'mantou',  label: '馒头',      core: true  },
   { key: 'baozi',   label: '包子',      core: true  },
   { key: 'bing',    label: '饼类',      core: true  },
-  { key: 'jiaozi',  label: '饺子·馄饨', core: false },
-  { key: 'noodle',  label: '面条·面片', core: false },
-  { key: 'other',   label: '其他面点',  core: false }
+  { key: 'jiaozi',  label: '饺子·馄饨', core: false }
 ];
 
 // 喂养反应（key 用于样式类名，label 用于展示）
