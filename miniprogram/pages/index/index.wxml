@@ -34,7 +34,7 @@
         <text class="section-title">今日概览</text>
         <text class="ov-date" wx:if="{{overview.state === 'ready'}}">「{{overview.dateLabel}}」</text>
       </view>
-      <text class="more" wx:if="{{overview.state === 'ready'}}" bindtap="goRecord">查看全部 ›</text>
+      <text class="more" wx:if="{{overview.state === 'ready'}}" bindtap="goMenu">本周食谱 ›</text>
     </view>
 
     <!-- 有记录 -->

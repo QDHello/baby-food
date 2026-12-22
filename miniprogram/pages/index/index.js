@@ -219,6 +219,9 @@ Page({
   goRecord() {
     wx.switchTab({ url: '/pages/record/record' });
   },
+  goMenu() {
+    wx.navigateTo({ url: '/pages/menu/menu' });
+  },
   goRecipeList() {
     wx.navigateTo({ url: '/pages/recipe-list/recipe-list' });
   },
