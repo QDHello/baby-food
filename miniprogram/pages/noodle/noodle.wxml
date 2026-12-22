@@ -22,7 +22,7 @@
       <scroll-view scroll-x class="chip-scroll" show-scrollbar="{{false}}" scroll-into-view="{{typeScrollInto}}" scroll-with-animation>
         <view class="chips">
           <view
-            class="chip {{activeType === '' ? 'active' : ''}}"
+            class="chip {{activeType === '' && !wheatFree ? 'active' : ''}}"
             id="type-all"
             data-type=""
             bindtap="onType"

@@ -98,7 +98,7 @@ Page({
       return;
     }
     this.clearPendingApply(); // 切 chip 取消未执行的搜索
-    // chip 互斥：选品类即取消「无小麦」，一行永远只有一个激活态
+    // chip 互斥：选品类（含「全部」）即取消「无小麦」，一行永远只有一个激活态
     this.setData({ activeType: key, wheatFree: false });
     this.apply();
     wx.pageScrollTo({ scrollTop: 0, duration: 0 });
