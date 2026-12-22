@@ -93,12 +93,13 @@ Page({
 
   onType(e) {
     const key = e.currentTarget.dataset.type;
-    if (this.data.activeType === key) {
+    if (this.data.activeType === key && !this.data.wheatFree) {
       wx.pageScrollTo({ scrollTop: 0, duration: 0 });
       return;
     }
     this.clearPendingApply(); // 切 chip 取消未执行的搜索
-    this.setData({ activeType: key });
+    // chip 互斥：选品类即取消「无小麦」，一行永远只有一个激活态
+    this.setData({ activeType: key, wheatFree: false });
     this.apply();
     wx.pageScrollTo({ scrollTop: 0, duration: 0 });
   },
@@ -108,10 +109,18 @@ Page({
     this.debouncedApply();
   },
 
-  // 「只看无小麦」开关：切换立即生效（与品类 chip 同口径：取消未执行的搜索、回顶）
+  // 「只看无小麦」开关：与品类 chip 互斥（选中即取消品类），切换立即生效、回顶
   onWheatFree() {
+    if (this.data.wheatFree) {
+      // 再点一次取消该筛选
+      this.clearPendingApply();
+      this.setData({ wheatFree: false });
+      this.apply();
+      wx.pageScrollTo({ scrollTop: 0, duration: 0 });
+      return;
+    }
     this.clearPendingApply();
-    this.setData({ wheatFree: !this.data.wheatFree });
+    this.setData({ activeType: '', wheatFree: true });
     this.apply();
     wx.pageScrollTo({ scrollTop: 0, duration: 0 });
   },
@@ -137,8 +146,10 @@ Page({
     const { activeType, wheatFree, keyword } = this.data;
     let list = listNoodles();
 
-    if (activeType) list = list.filter((r) => r.noodleType === activeType);
-    if (wheatFree) list = list.filter((r) => !(r.allergens || []).includes('小麦'));
+    // chip 互斥（onType/onWheatFree 已保证），此处防御性兜底：两者并存时以品类为准
+    if (activeType && wheatFree) list = list.filter((r) => r.noodleType === activeType);
+    else if (activeType) list = list.filter((r) => r.noodleType === activeType);
+    else if (wheatFree) list = list.filter((r) => !(r.allergens || []).includes('小麦'));
     if (keyword) {
       list = list.filter(
         (r) =>
