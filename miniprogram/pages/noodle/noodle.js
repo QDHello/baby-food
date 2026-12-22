@@ -5,6 +5,7 @@ const { listNoodles } = require('../../services/recipes');
 const { NOODLE_TYPES } = require('../../utils/constants');
 const { canAddSolidFood } = require('../../utils/util');
 const favorites = require('../../services/favorites');
+const { SHARE_IMAGE } = require('../../utils/constants');
 
 const SEARCH_DELAY = 300;
 const TYPE_LABELS = NOODLE_TYPES.reduce((map, t) => {
@@ -24,6 +25,7 @@ Page({
   },
 
   onLoad() {
+    wx.showShareMenu({ menus: ['shareAppMessage', 'shareTimeline'] });
     // 空类目自动隐藏：只展示 listNoodles() 中确有数据的品类
     const counts = {};
     listNoodles().forEach((r) => {
@@ -39,6 +41,23 @@ Page({
   // 返回本页时只刷新列表（收藏角标可能变化），品类 / 关键词筛选条件保持
   onShow() {
     if (this.data.state === 'ready' || this.data.state === 'empty') this.apply();
+  },
+
+  // 开启右上角菜单的「转发给好友」与「分享到朋友圈」
+  onShareAppMessage() {
+    return {
+      title: '蹦Food·馒头包子辅食做法，按月龄挑面点',
+      path: '/pages/noodle/noodle',
+      imageUrl: SHARE_IMAGE
+    };
+  },
+
+  // 分享到朋友圈：单页模式打开面点页
+  onShareTimeline() {
+    return {
+      title: '蹦Food·馒头包子辅食做法，按月龄挑面点',
+      imageUrl: SHARE_IMAGE
+    };
   },
 
   onHide() {
