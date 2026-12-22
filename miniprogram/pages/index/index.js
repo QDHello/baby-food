@@ -216,9 +216,6 @@ Page({
   goBaby() {
     wx.navigateTo({ url: '/pages/baby-list/baby-list' });
   },
-  goRecord() {
-    wx.switchTab({ url: '/pages/record/record' });
-  },
   goMenu() {
     wx.navigateTo({ url: '/pages/menu/menu' });
   },

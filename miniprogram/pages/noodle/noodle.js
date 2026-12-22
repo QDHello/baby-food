@@ -17,6 +17,7 @@ Page({
   data: {
     types: [],        // 有数据的品类 chip（空类目自动隐藏），顺序同 NOODLE_TYPES
     activeType: '',   // '' 表示全部
+    wheatFree: false, // true 表示只看无小麦（FR 过敏筛选，hasWheat 投影判据）
     keyword: '',
     list: [],
     total: 0,
@@ -107,9 +108,17 @@ Page({
     this.debouncedApply();
   },
 
+  // 「只看无小麦」开关：切换立即生效（与品类 chip 同口径：取消未执行的搜索、回顶）
+  onWheatFree() {
+    this.clearPendingApply();
+    this.setData({ wheatFree: !this.data.wheatFree });
+    this.apply();
+    wx.pageScrollTo({ scrollTop: 0, duration: 0 });
+  },
+
   clearFilter() {
     this.clearPendingApply();
-    this.setData({ activeType: '', keyword: '' });
+    this.setData({ activeType: '', wheatFree: false, keyword: '' });
     this.apply();
   },
 
@@ -125,10 +134,11 @@ Page({
       return;
     }
 
-    const { activeType, keyword } = this.data;
+    const { activeType, wheatFree, keyword } = this.data;
     let list = listNoodles();
 
     if (activeType) list = list.filter((r) => r.noodleType === activeType);
+    if (wheatFree) list = list.filter((r) => !(r.allergens || []).includes('小麦'));
     if (keyword) {
       list = list.filter(
         (r) =>
