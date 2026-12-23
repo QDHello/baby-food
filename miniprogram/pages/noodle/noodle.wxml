@@ -80,7 +80,7 @@
           <view class="noodle-desc">{{item.desc}}</view>
           <view class="row-tags">
             <text class="tag">{{item.minMonths}}-{{item.maxMonths}}月</text>
-            <text class="tag tag-green">{{item.typeLabel}}</text>
+            <text class="tag {{item.hasWheat ? 'tag-wheat' : 'tag-wheatfree'}}">{{item.hasWheat ? '含小麦' : '无小麦'}}</text>
           </view>
         </view>
         <view class="row-arrow"></view>
