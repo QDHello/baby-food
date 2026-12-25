@@ -140,6 +140,12 @@ Page({
   },
 
   goAdd() {
+    // 未添加宝宝时先引导建档案：跳宝宝列表页（可新建），避免进表单后才发现无法保存
+    const baby = getApp().globalData.currentBaby;
+    if (!baby) {
+      wx.navigateTo({ url: '/pages/baby-list/baby-list' });
+      return;
+    }
     // 小月龄也可记一笔（仅奶类），拦截口径与 record-add 一致
     wx.navigateTo({ url: '/pages/record-add/record-add' });
   },
