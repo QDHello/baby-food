@@ -3,7 +3,6 @@
 // 品类 chip 顺序由 NOODLE_TYPES 固定；搜索防抖 / 字段投影 / 定时器清理沿用食谱列表页口径
 const { listNoodles } = require('../../services/recipes');
 const { NOODLE_TYPES } = require('../../utils/constants');
-const { canAddSolidFood } = require('../../utils/util');
 const favorites = require('../../services/favorites');
 const { SHARE_IMAGE } = require('../../utils/constants');
 
@@ -21,7 +20,7 @@ Page({
     keyword: '',
     list: [],
     total: 0,
-    state: 'ready',   // noBaby / under6 / empty / ready
+    state: 'ready',   // empty / ready（面点页不做档案/月龄拦截，无档案也可浏览全部）
     typeScrollInto: ''
   },
 
@@ -41,7 +40,7 @@ Page({
 
   // 返回本页时只刷新列表（收藏角标可能变化），品类 / 关键词筛选条件保持
   onShow() {
-    if (this.data.state === 'ready' || this.data.state === 'empty') this.apply();
+    this.apply();
   },
 
   // 开启右上角菜单的「转发给好友」与「分享到朋友圈」
@@ -132,17 +131,6 @@ Page({
   },
 
   apply() {
-    const baby = getApp().globalData.currentBaby;
-    if (!baby) {
-      this.setData({ state: 'noBaby', list: [], total: 0 });
-      return;
-    }
-    // <6 月龄只做引导态，与 canAddSolidFood 同口径，不写月龄医学结论
-    if (!canAddSolidFood(baby.birthday)) {
-      this.setData({ state: 'under6', list: [], total: 0 });
-      return;
-    }
-
     const { activeType, wheatFree, keyword } = this.data;
     let list = listNoodles();
 
@@ -160,7 +148,11 @@ Page({
     }
 
     // 只投影列表实际用到的字段：steps / tips / ingredients 等大字段不进 setData
-    const favSet = new Set(favorites.getFavorites(baby.id).map((f) => f.id));
+    // 收藏角标：无宝宝档案时不展示收藏态（收藏服务按 baby.id 存取）
+    const baby = getApp().globalData.currentBaby;
+    const favSet = baby
+      ? new Set(favorites.getFavorites(baby.id).map((f) => f.id))
+      : new Set();
     const rows = list.map((r) => ({
       id: r.id,
       title: r.title,
@@ -183,10 +175,6 @@ Page({
   // FR-65：食谱大全是普通页，必须 navigateTo（switchTab 会静默失败）
   goAllRecipes() {
     wx.navigateTo({ url: '/pages/recipe-list/recipe-list' });
-  },
-
-  goBaby() {
-    wx.navigateTo({ url: '/pages/baby-list/baby-list' });
   },
 
   goRecipe(e) {

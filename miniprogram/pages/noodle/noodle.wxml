@@ -48,22 +48,8 @@
   </view>
   <view class="header-placeholder"></view>
 
-  <!-- 三态：无宝宝 / <6 月龄 / 筛选无结果 -->
-  <view class="state-card" wx:if="{{state === 'noBaby'}}">
-    <view class="state-emoji-wrap"><view class="state-emoji">👶</view></view>
-    <view class="state-title">还没有宝宝档案</view>
-    <view class="state-desc">先创建宝宝档案，再看适合的面点</view>
-    <view class="state-btn" bindtap="goBaby">去创建档案</view>
-  </view>
-
-  <view class="state-card" wx:elif="{{state === 'under6'}}">
-    <view class="state-emoji-wrap"><view class="state-emoji">🍼</view></view>
-    <view class="state-title">先以奶为主</view>
-    <view class="state-desc">当前阶段还没有开放辅食记录，可以先逛逛食谱大全</view>
-    <view class="state-btn" bindtap="goAllRecipes">查看全部食谱</view>
-  </view>
-
-  <view class="state-card" wx:elif="{{state === 'empty'}}">
+  <!-- 两态：筛选无结果 / 列表（面点页不做档案/月龄拦截，无档案也可浏览） -->
+  <view class="state-card" wx:if="{{state === 'empty'}}">
     <view class="state-emoji-wrap"><view class="state-emoji">🔍</view></view>
     <view class="state-title">没有找到匹配的面点</view>
     <view class="state-desc">换个品类、关键词，或取消「无小麦」看看</view>
