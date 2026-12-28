@@ -1,5 +1,6 @@
 const { buildStats } = require('../../utils/stats');
 const feeding = require('../../services/feeding');
+const { AD_BANNER_STATS } = require('../../utils/constants');
 
 Page({
   data: {
@@ -12,7 +13,9 @@ Page({
     allNone: false,
     allergyRank: [],
     heatBars: [],
-    topRecipes: []
+    topRecipes: [],
+    hasBannerAd: !!AD_BANNER_STATS, // 流量主 banner：ID 为空则不渲染（审核安全）
+    bannerAdId: AD_BANNER_STATS
   },
 
   onShow() {
@@ -77,5 +80,10 @@ Page({
 
   goHome() {
     wx.switchTab({ url: '/pages/index/index' });
+  },
+
+  // 原生模板广告拉取失败（1004 无填充 / 1005 审核中均走此处，页面静默不留错误 UI）
+  onAdError(e) {
+    console.warn('[stats] ad error:', e.detail);
   }
 });

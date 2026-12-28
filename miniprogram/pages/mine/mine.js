@@ -1,11 +1,15 @@
 const favorites = require('../../services/favorites');
+const { AD_BANNER_MINE } = require('../../utils/constants');
 
 Page({
   data: {
     userInfo: null,
     babyCount: 0,
     hasBaby: false,
-    favCount: 0
+    favCount: 0,
+    // 流量主原生模板广告（ID 为空则不渲染）
+    hasBannerAd: !!AD_BANNER_MINE,
+    bannerAdId: AD_BANNER_MINE
   },
 
   onShow() {
@@ -58,5 +62,10 @@ Page({
   },
   comingSoon() {
     wx.showToast({ title: '敬请期待', icon: 'none' });
+  },
+
+  // 原生模板广告拉取失败（1004 无填充 / 1005 审核中均走此处，页面静默不留错误 UI）
+  onAdError(e) {
+    console.warn('[mine] ad error:', e.detail);
   }
 });

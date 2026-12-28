@@ -1,7 +1,7 @@
 const { listAll } = require('../../services/recipes');
 const feeding = require('../../services/feeding');
 const { calcMonthAge, getStage, formatAge, canAddSolidFood, MIN_SOLID_MONTHS, formatDate } = require('../../utils/util');
-const { REACTIONS, MEAL_LABEL, MEAL_ORDER, SHARE_IMAGE } = require('../../utils/constants');
+const { REACTIONS, MEAL_LABEL, MEAL_ORDER, SHARE_IMAGE, AD_BANNER_INDEX } = require('../../utils/constants');
 
 const REACTION_LABEL = {};
 REACTIONS.forEach((r) => { REACTION_LABEL[r.key] = r.label; });
@@ -37,7 +37,10 @@ Page({
     recommendTitle: '本月精选辅食',
     recommendHint: '设置宝宝月龄，推荐更精准',
     recommendRecipes: [],
-    canShuffle: false
+    canShuffle: false,
+    // 流量主原生模板广告（ID 为空则不渲染）
+    hasBannerAd: !!AD_BANNER_INDEX,
+    bannerAdId: AD_BANNER_INDEX
   },
 
   onLoad() {
@@ -229,6 +232,11 @@ Page({
   goAddRecord() {
     // 小月龄也可记一笔（仅奶类），拦截口径与 record-add 一致：不整页拦，由记录页内提示
     wx.navigateTo({ url: '/pages/record-add/record-add' });
+  },
+
+  // 原生模板广告拉取失败（1004 无填充 / 1005 审核中均走此处，页面静默不留错误 UI）
+  onAdError(e) {
+    console.warn('[index] ad error:', e.detail);
   },
   goWiki() {
     // 五期：百科已移出 tabBar 降级为普通页，必须 navigateTo（switchTab 会静默失败）

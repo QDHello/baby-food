@@ -79,4 +79,13 @@ const RISK_LEVELS = { '低': 'low', '中': 'mid', '高': 'high' };
 // 分享卡片统一封面图（5:4）
 const SHARE_IMAGE = '/images/share/share-cover.jpg';
 
-module.exports = { STAGES, ALLERGENS, MAJOR_ALLERGENS, ALLERGEN_EXPANSION, expandAllergens, DIFFICULTY, NOODLE_TYPES, REACTIONS, MEALS, MEAL_LABEL, MEAL_ORDER, RISK_LEVELS, SHARE_IMAGE };
+// 流量主广告位（2026-12-28 已开通流量主）
+// adUnitId 为空串时页面不渲染 <ad>（WXML 以 hasBannerAd 判空兜底），不影响审核；
+// 后台「流量主 → 广告位管理」创建 banner 广告位后，把 adunit-xxx 填到这里即可
+const AD_BANNER_NOODLE = 'adunit-d3f491f7383492a9'; // 面点列表底部（原生模板·横幅）
+const AD_BANNER_STATS = 'adunit-4bdc6f68eb4e238d';  // 喂养统计底部（原生模板）
+const AD_BANNER_INDEX = 'adunit-f1ced1e3dd6215ef'; // 首页今日概览下方（原生模板）
+const AD_BANNER_MINE = 'adunit-57bfa41ce0cb361b';  // 我的 tab（原生模板）
+const AD_BANNER_DETAIL = 'adunit-e04c8d058a942816'; // 食谱详情底部（原生模板）
+
+module.exports = { STAGES, ALLERGENS, MAJOR_ALLERGENS, ALLERGEN_EXPANSION, expandAllergens, DIFFICULTY, NOODLE_TYPES, REACTIONS, MEALS, MEAL_LABEL, MEAL_ORDER, RISK_LEVELS, SHARE_IMAGE, AD_BANNER_NOODLE, AD_BANNER_STATS, AD_BANNER_INDEX, AD_BANNER_MINE, AD_BANNER_DETAIL };

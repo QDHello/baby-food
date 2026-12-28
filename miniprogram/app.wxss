@@ -96,3 +96,8 @@ page {
   display: flex;
   flex-wrap: wrap;
 }
+
+/* 流量主 banner 广告容器（仅定位间距，广告样式由微信组件自带） */
+.ad-wrap {
+  margin: 24rpx 24rpx 40rpx;
+}

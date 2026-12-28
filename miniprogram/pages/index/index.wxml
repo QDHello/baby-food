@@ -34,7 +34,7 @@
         <text class="section-title">今日概览</text>
         <text class="ov-date" wx:if="{{overview.state === 'ready'}}">「{{overview.dateLabel}}」</text>
       </view>
-      <text class="more" bindtap="goMenu">本周食谱 ›</text>
+      <text class="more" bindtap="goMenu">本周推荐 ›</text>
     </view>
 
     <!-- 有记录 -->
@@ -76,6 +76,11 @@
     <view class="ov-empty" wx:elif="{{overview.state === 'noBaby'}}">
       <view class="ov-empty-text">添加宝宝档案后开始记录喂养日常</view>
     </view>
+  </view>
+
+  <!-- 流量主原生模板广告：今日概览下方（adUnitId 为空时不渲染） -->
+  <view class="ad-wrap" wx:if="{{hasBannerAd}}">
+    <ad-custom unit-id="{{bannerAdId}}" ad-intervals="60" binderror="onAdError"></ad-custom>
   </view>
 
   <!-- 推荐辅食 -->

@@ -44,11 +44,18 @@
       <text class="menu-arrow">›</text>
     </view>
     <!-- button 本体做菜单行：重置配方照抄详情页 share-btn（真机已验证可完美重置），再加 flex 行内布局 -->
-    <button class="menu-item feedback-btn" open-type="feedback" hover-class="none">
-      <text class="menu-icon">📮</text>
-      <text class="menu-label">意见反馈</text>
-      <text class="menu-arrow">›</text>
-    </button>
+    <view>
+      <button class="menu-item feedback-btn" open-type="feedback" hover-class="none">
+        <text class="menu-icon">📮</text>
+        <text class="menu-label">意见反馈</text>
+        <text class="menu-arrow">›</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 流量主原生模板广告：菜单列表下方（adUnitId 为空时不渲染） -->
+  <view class="ad-wrap" wx:if="{{hasBannerAd}}">
+    <ad-custom unit-id="{{bannerAdId}}" ad-intervals="60" binderror="onAdError"></ad-custom>
   </view>
 
 </view>
