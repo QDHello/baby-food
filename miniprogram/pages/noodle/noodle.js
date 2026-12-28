@@ -22,7 +22,8 @@ Page({
     total: 0,
     state: 'ready',   // empty / ready（面点页不做档案/月龄拦截，无档案也可浏览全部）
     typeScrollInto: '',
-    hasBannerAd: !!AD_BANNER_NOODLE // 流量主 banner：ID 为空则不渲染（审核安全）
+    hasBannerAd: !!AD_BANNER_NOODLE, // 流量主 banner：ID 为空则不渲染（审核安全）
+    bannerAdId: AD_BANNER_NOODLE
   },
 
   onLoad() {
