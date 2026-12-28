@@ -58,6 +58,11 @@
     <view class="nutrition">{{recipe.nutrition}}</view>
   </view>
 
+  <!-- 流量主原生模板广告：内容底部、操作栏上方（adUnitId 为空时不渲染） -->
+  <view class="ad-wrap" wx:if="{{hasBannerAd && recipe}}">
+    <ad-custom unit-id="{{bannerAdId}}" ad-intervals="60" binderror="onAdError"></ad-custom>
+  </view>
+
   <!-- 底部操作栏 -->
   <view class="bottom-bar">
     <view class="fav-btn {{isFav ? 'fav-active' : ''}}" bindtap="addFavorite">{{isFav ? '♥ 已收藏' : '♡ 收藏'}}</view>

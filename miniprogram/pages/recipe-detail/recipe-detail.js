@@ -1,5 +1,5 @@
 const { findRecipe } = require('../../services/recipes');
-const { DIFFICULTY, expandAllergens } = require('../../utils/constants');
+const { DIFFICULTY, expandAllergens, AD_BANNER_DETAIL } = require('../../utils/constants');
 const { canAddSolidFood, MIN_SOLID_MONTHS } = require('../../utils/util');
 const favorites = require('../../services/favorites');
 
@@ -9,7 +9,10 @@ Page({
     difficulty: null,
     baby: null,
     conflictText: '',
-    isFav: false
+    isFav: false,
+    // 流量主原生模板广告（ID 为空则不渲染）
+    hasBannerAd: !!AD_BANNER_DETAIL,
+    bannerAdId: AD_BANNER_DETAIL
   },
 
   onLoad(options) {
@@ -105,5 +108,10 @@ Page({
     const isFav = favorites.toggleFavorite(baby.id, recipeId);
     this.setData({ isFav });
     wx.showToast({ title: isFav ? '已收藏' : '已取消收藏', icon: 'none' });
+  },
+
+  // 原生模板广告拉取失败（1004 无填充 / 1005 审核中均走此处，页面静默不留错误 UI）
+  onAdError(e) {
+    console.warn('[recipe-detail] ad error:', e.detail);
   }
 });
