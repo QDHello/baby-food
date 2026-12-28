@@ -84,5 +84,6 @@ const SHARE_IMAGE = '/images/share/share-cover.jpg';
 // 后台「流量主 → 广告位管理」创建 banner 广告位后，把 adunit-xxx 填到这里即可
 const AD_BANNER_NOODLE = 'adunit-d3f491f7383492a9'; // 面点列表底部（原生模板·横幅）
 const AD_BANNER_STATS = '';  // 喂养统计底部 banner（未创建，暂关闭）
+const AD_BANNER_INDEX = 'adunit-f1ced1e3dd6215ef'; // 首页今日概览下方（原生模板）
 
-module.exports = { STAGES, ALLERGENS, MAJOR_ALLERGENS, ALLERGEN_EXPANSION, expandAllergens, DIFFICULTY, NOODLE_TYPES, REACTIONS, MEALS, MEAL_LABEL, MEAL_ORDER, RISK_LEVELS, SHARE_IMAGE, AD_BANNER_NOODLE, AD_BANNER_STATS };
+module.exports = { STAGES, ALLERGENS, MAJOR_ALLERGENS, ALLERGEN_EXPANSION, expandAllergens, DIFFICULTY, NOODLE_TYPES, REACTIONS, MEALS, MEAL_LABEL, MEAL_ORDER, RISK_LEVELS, SHARE_IMAGE, AD_BANNER_NOODLE, AD_BANNER_STATS, AD_BANNER_INDEX };
