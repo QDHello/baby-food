@@ -53,4 +53,9 @@
     </view>
   </view>
 
+  <!-- 流量主原生模板广告：菜单列表下方（adUnitId 为空时不渲染） -->
+  <view class="ad-wrap" wx:if="{{hasBannerAd}}">
+    <ad-custom unit-id="{{bannerAdId}}" ad-intervals="60" binderror="onAdError"></ad-custom>
+  </view>
+
 </view>
