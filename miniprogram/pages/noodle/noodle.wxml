@@ -73,9 +73,9 @@
       </view>
     </view>
     <view class="list-end">共 <text class="end-num">{{total}}</text> 道面食 · 按品类顺序排列</view>
-    <!-- 流量主 banner 广告（adUnitId 为空时不渲染） -->
+    <!-- 流量主原生模板广告（adUnitId 为空时不渲染；原生模板必须用 ad-custom 组件） -->
     <view class="ad-wrap" wx:if="{{hasBannerAd}}">
-      <ad unit-id="{{bannerAdId}}" ad-intervals="60"></ad>
+      <ad-custom unit-id="{{bannerAdId}}" ad-intervals="60" binderror="onAdError"></ad-custom>
     </view>
   </block>
 

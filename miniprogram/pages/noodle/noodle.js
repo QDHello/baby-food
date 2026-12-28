@@ -182,5 +182,10 @@ Page({
   goRecipe(e) {
     const id = e.currentTarget.dataset.id;
     wx.navigateTo({ url: `/pages/recipe-detail/recipe-detail?id=${id}` });
+  },
+
+  // 原生模板广告拉取失败（1004 无填充 / 1005 审核中均走此处，页面静默不留错误 UI）
+  onAdError(e) {
+    console.warn('[noodle] ad error:', e.detail);
   }
 });

@@ -80,5 +80,10 @@ Page({
 
   goHome() {
     wx.switchTab({ url: '/pages/index/index' });
+  },
+
+  // 原生模板广告拉取失败（1004 无填充 / 1005 审核中均走此处，页面静默不留错误 UI）
+  onAdError(e) {
+    console.warn('[stats] ad error:', e.detail);
   }
 });
