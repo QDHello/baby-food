@@ -1,5 +1,6 @@
 const { buildStats } = require('../../utils/stats');
 const feeding = require('../../services/feeding');
+const { AD_BANNER_STATS } = require('../../utils/constants');
 
 Page({
   data: {
@@ -12,7 +13,9 @@ Page({
     allNone: false,
     allergyRank: [],
     heatBars: [],
-    topRecipes: []
+    topRecipes: [],
+    hasBannerAd: !!AD_BANNER_STATS, // 流量主 banner：ID 为空则不渲染（审核安全）
+    bannerAdId: AD_BANNER_STATS
   },
 
   onShow() {

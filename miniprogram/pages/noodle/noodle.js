@@ -2,7 +2,7 @@
 // 数据源统一走 services/recipes.js 的 listNoodles()，不直接 require data/mock.js
 // 品类 chip 顺序由 NOODLE_TYPES 固定；搜索防抖 / 字段投影 / 定时器清理沿用食谱列表页口径
 const { listNoodles } = require('../../services/recipes');
-const { NOODLE_TYPES } = require('../../utils/constants');
+const { NOODLE_TYPES, SHARE_IMAGE, AD_BANNER_NOODLE } = require('../../utils/constants');
 const favorites = require('../../services/favorites');
 const { SHARE_IMAGE } = require('../../utils/constants');
 
@@ -21,7 +21,8 @@ Page({
     list: [],
     total: 0,
     state: 'ready',   // empty / ready（面点页不做档案/月龄拦截，无档案也可浏览全部）
-    typeScrollInto: ''
+    typeScrollInto: '',
+    hasBannerAd: !!AD_BANNER_NOODLE // 流量主 banner：ID 为空则不渲染（审核安全）
   },
 
   onLoad() {
