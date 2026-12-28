@@ -4,7 +4,6 @@
 const { listNoodles } = require('../../services/recipes');
 const { NOODLE_TYPES, SHARE_IMAGE, AD_BANNER_NOODLE } = require('../../utils/constants');
 const favorites = require('../../services/favorites');
-const { SHARE_IMAGE } = require('../../utils/constants');
 
 const SEARCH_DELAY = 300;
 const TYPE_LABELS = NOODLE_TYPES.reduce((map, t) => {
