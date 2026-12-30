@@ -6,9 +6,9 @@
 | 文档版本 | v1.4-五期 |
 | 日期 | 2026-12-11 |
 | 状态 | 需求定稿，待开发 |
-| 开发基座 | `feature/1.4.0`（基于已推送的 `feature/1.2.0`）；对应 `docs/spec-v1.4-五期.md` |
+| 开发基座 | `feature/1.4.0`（基于已推送的 `feature/1.2.0`）；对应 `docs/spec/spec-v1.4-五期.md` |
 | 阶段口径 | **阶段 1 纯本地版**：不接云、不新增云函数、不新增 storage 键 |
-| 关联文档 | `docs/spec.md` 及各期 spec；`docs/spec-v1.3-四期.md`（FR-41 购物清单未开发）；《蹦Food-需求文档-v1.2-三期（一周菜单）.md》 |
+| 关联文档 | `docs/spec/spec.md` 及各期 spec；`docs/spec/spec-v1.3-四期.md`（FR-41 购物清单未开发）；《蹦Food-需求文档-v1.2-三期（一周菜单）.md》 |
 | 数据口径 | 文中现状数据均为 2026-12-10 对项目代码的实测核查；内容数量规划为建议值，标注「估算」 |
 
 ---
@@ -411,7 +411,7 @@ const NOODLE_TYPES = [
 | **不动** | `miniprogram/data/mock.js`（RECIPES / INGREDIENTS） | 现有食谱保持原样，零改动 |
 | 不动 | `miniprogram/services/favorites.js` | 只存 id，不查食谱对象 |
 | 保留 | `miniprogram/pages/wiki/wiki.*` | 转普通页，功能不动 |
-| 文档 | `docs/蹦Food-需求文档-v1.4-五期（面食菜谱）.md` + `docs/spec-v1.4-五期.md` | 文档随代码走 |
+| 文档 | `docs/PRD/蹦Food-需求文档-v1.4-五期（面食菜谱）.md` + `docs/spec/spec-v1.4-五期.md` | 文档随代码走 |
 
 ---
 

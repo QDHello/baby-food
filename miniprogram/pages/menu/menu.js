@@ -1,7 +1,8 @@
 // 一周菜单页（三期 FR-30~35，规格见 docs/spec-v1.2-三期.md）
 const { findRecipe } = require('../../services/recipes');
 const { calcMonthAge, formatDate } = require('../../utils/util');
-const { SHARE_IMAGE } = require('../../utils/constants');
+const { SHARE_IMAGE, AD_REWARD_MENU } = require('../../utils/constants');
+const { createRewardAd } = require('../../utils/reward-ad');
 const menuService = require('../../services/menu');
 
 Page({
@@ -23,6 +24,14 @@ Page({
     usedIds: [],
     conflictCount: 0, // 存量菜单中与宝宝过敏原冲突的格子数
     activeCell: null // { day, meal }
+  },
+
+  onLoad() {
+    this._rewardAd = createRewardAd(AD_REWARD_MENU, {
+      onReward: () => this.doGenerate(),
+      onFallback: () => this.doGenerate(),
+      onSkip: () => wx.showToast({ title: '看完视频才能重新生成哦', icon: 'none' })
+    });
   },
 
   onShow() {
@@ -117,8 +126,9 @@ Page({
   },
 
   // 自动滚动到今天的天卡片：仅当今天卡片不在可视区时滚动（平滑动画），每次进入页面最多滚一次
-  scrollToToday() {
-    // 等 render 的 setData 完成后再测节点（onShow 里 scrollToToday 先于 render 调用，延迟一拍）
+  scrollToToday(retry) {
+    const attempt = retry || 0;
+    // 等 render 的 setData 完成后再测节点；首帧渲染可能慢于固定延时，查不到节点时短重试
     setTimeout(() => {
       if (this.data.state !== 'ready') return; // 无宝宝/月龄不足页面无天卡片
       const query = this.createSelectorQuery();
@@ -127,7 +137,10 @@ Page({
       query.exec((res) => {
         const rect = res && res[0];
         const scroll = res && res[1];
-        if (!rect) return; // 今天不在本周区间（如周日在今天之前已过）等场景，跳过
+        if (!rect) {
+          if (attempt < 3) this.scrollToToday(attempt + 1); // setData 视图更新未完成
+          return;
+        }
         const viewportH = wx.getSystemInfoSync().windowHeight;
         const fullyVisible = rect.top >= 120 && rect.bottom <= viewportH;
         if (fullyVisible) return; // 今天卡片已完整可见，不打扰
@@ -138,11 +151,21 @@ Page({
           duration: 300
         });
       });
-    }, 300); // setData 渲染 + 布局稳定的兜底延时
+    }, attempt ? 150 : 300);
   },
 
-  // 一键生成 / 重新生成整周
+  // 一键生成 / 重新生成整周：首次一键生成免费，已有本周菜单后「重新生成」走激励视频
   onGenerate() {
+    const baby = getApp().globalData.currentBaby;
+    if (!baby) return;
+    if (this.data.hasMenu && AD_REWARD_MENU) {
+      this._rewardAd.show();
+      return;
+    }
+    this.doGenerate();
+  },
+
+  doGenerate() {
     const baby = getApp().globalData.currentBaby;
     if (!baby) return;
     const { repeated } = menuService.generateMenu(baby);
