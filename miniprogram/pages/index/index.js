@@ -1,7 +1,8 @@
 const { listAll } = require('../../services/recipes');
 const feeding = require('../../services/feeding');
 const { calcMonthAge, getStage, formatAge, canAddSolidFood, MIN_SOLID_MONTHS, formatDate } = require('../../utils/util');
-const { REACTIONS, MEAL_LABEL, MEAL_ORDER, SHARE_IMAGE, AD_BANNER_INDEX } = require('../../utils/constants');
+const { REACTIONS, MEAL_LABEL, MEAL_ORDER, SHARE_IMAGE, AD_BANNER_INDEX, AD_REWARD_INDEX } = require('../../utils/constants');
+const { createRewardAd } = require('../../utils/reward-ad');
 
 const REACTION_LABEL = {};
 REACTIONS.forEach((r) => { REACTION_LABEL[r.key] = r.label; });
@@ -45,6 +46,11 @@ Page({
 
   onLoad() {
     wx.showShareMenu({ menus: ['shareAppMessage', 'shareTimeline'] });
+    this._rewardAd = createRewardAd(AD_REWARD_INDEX, {
+      onReward: () => this.doShuffle(),
+      onFallback: () => this.doShuffle(),
+      onSkip: () => wx.showToast({ title: '看完视频才能换一批哦', icon: 'none' })
+    });
   },
 
   // 转发给好友：分享首页入口
@@ -173,12 +179,19 @@ Page({
   },
 
   // 推荐辅食：随机取一批，换一换时避开上一批
-  // 注意：WXML 直接 bindtap 本方法，此时入参是事件对象；只有 load() 显式传 true 才是首屏
+  // 注意：WXML 直接 bindtap 本方法，此时入参是事件对象；只有 load() 显式传 true 才是首屏（不过广告门）
   shuffleRecommend(e) {
-    const first = e === true;
+    if (e === true || !AD_REWARD_INDEX) {
+      this.doShuffle();
+      return;
+    }
+    this._rewardAd.show();
+  },
+
+  doShuffle() {
     const pool = this.recommendPool || [];
     const prev = this._lastRecommendIds || [];
-    let candidates = first ? pool : pool.filter((r) => prev.indexOf(r.id) === -1);
+    let candidates = pool.filter((r) => prev.indexOf(r.id) === -1);
     if (candidates.length < RECOMMEND_COUNT) candidates = pool.slice();
     const shuffled = candidates.slice();
     for (let i = shuffled.length - 1; i > 0; i--) {
